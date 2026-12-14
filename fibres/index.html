@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GRID — Show Up Daily With The People Who Matter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Length Track: 18 story-units * (0.22 * vh) + 100vh -->
+  <div id="track" aria-hidden="true"></div>
+
+  <!-- Fixed Full-Screen Stage -->
+  <div id="stage">
+    <canvas id="gl-canvas" aria-hidden="true"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- ==================== FIXED TOP NAVIGATION (92u) ==================== -->
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <a class="brand-link nav-fade" href="https://grid-umber-five.vercel.app" target="_blank" rel="noopener" aria-label="GRID — Open live application">
+          <span class="brand-mark-wrap" aria-hidden="true">
+            <svg class="brand-mark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" fill="none">
+              <defs>
+                <linearGradient id="navSheenGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#60A5FA" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="navGClip">
+                  <path fill-rule="evenodd" d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+                </clipPath>
+              </defs>
+              <path id="nav-g-fill" fill-rule="evenodd" d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+              <g clip-path="url(#navGClip)">
+                <rect class="logo-sheen-rect" x="0" y="-20" width="52" height="200" fill="url(#navSheenGrad)" />
+              </g>
+              <path id="nav-g-wire" d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+            </svg>
+          </span>
+          <span class="brand-word">GRID</span>
+        </a>
+
+        <nav class="nav-links nav-fade" aria-label="Primary navigation">
+          <button class="nav-item" id="nav-link-features" type="button" data-scroll-tau="5.4">Features</button>
+          <button class="nav-item" id="nav-link-discipline" type="button" data-scroll-tau="14.3">Discipline</button>
+          <button class="nav-item" type="button" data-open-modal="privacy">Privacy</button>
+          <button class="nav-item" type="button" data-open-modal="install">Install</button>
+        </nav>
+
+        <div class="nav-actions nav-fade">
+          <a class="btn-tactile btn-dark nav-pill-btn nav-signin-hide" href="https://grid-umber-five.vercel.app/login" target="_blank" rel="noopener">Sign In</a>
+          <a class="btn-tactile btn-cobalt nav-pill-btn" href="https://grid-umber-five.vercel.app" target="_blank" rel="noopener">Open App</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MOMENT 1: HERO ==================== -->
+    <section class="moment interactive" id="moment-hero" aria-label="Hero">
+      <div class="eyebrow">
+        <svg class="eyebrow-hex" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.4L13.7 4.7V11.3L8 14.6L2.3 11.3V4.7L8 1.4Z" stroke="#3B82F6" stroke-width="1.8" />
+        </svg>
+        <span id="hero-eyebrow-text"></span>
+      </div>
+
+      <h1 class="hero-h1">
+        <span class="line" id="hero-h1-l1"></span>
+        <span class="line" id="hero-h1-l2"></span>
+      </h1>
+
+      <p class="hero-p" id="hero-p">
+        Your private club for daily discipline. An invite-only, ad-free, algorithm-free app for close friends — private habit logs, live streaks, zero reels, and zero AI bots.
+      </p>
+
+      <div class="hero-cta-row">
+        <form class="invite-bar-wipe" id="hero-invite-form" novalidate>
+          <input class="invite-code-input" id="hero-invite-input" type="text" placeholder="ENTER INVITE CODE" autocomplete="off" spellcheck="false" aria-label="Enter invite code" />
+          <button class="btn-tactile btn-cobalt join-club-btn" type="submit">
+            <span>JOIN CLUB</span>
+            <span class="plus-disc" aria-hidden="true">+</span>
+          </button>
+          <span class="invite-hint mono" id="hero-invite-hint">No code yet? Request an invite →</span>
+        </form>
+
+        <button class="btn-tactile btn-dark req-invite-btn" id="btn-req-invite" type="button" data-open-modal="waitlist">
+          REQUEST AN INVITE
+        </button>
+      </div>
+
+      <div class="manifesto-strip mono" id="manifesto-strip">
+        <span class="manifesto-pill">NO ALGORITHMS</span>
+        <span class="manifesto-pill">NO ADS OR REELS</span>
+        <span class="manifesto-pill">NO BOTS OR AI AGENTS</span>
+      </div>
+    </section>
+
+    <div class="scroll-cue mono" id="scroll-cue" aria-hidden="true">
+      <span>Scroll to explore</span>
+      <span class="scroll-cue-bar"></span>
+    </div>
+
+    <!-- ==================== MOMENT 2: SECTION B (tau 4.8) ==================== -->
+    <section class="moment" id="moment-b" aria-label="Close-friend philosophy">
+      <div class="eyebrow">
+        <svg class="eyebrow-hex" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.4L13.7 4.7V11.3L8 14.6L2.3 11.3V4.7L8 1.4Z" stroke="#3B82F6" stroke-width="1.8" />
+        </svg>
+        <span id="sec-b-eyebrow"></span>
+      </div>
+      <h2 class="sec-h2">
+        <span class="line" id="sec-b-l1"></span>
+        <span class="line" id="sec-b-l2"></span>
+      </h2>
+      <p class="sec-p" id="sec-b-p">
+        Swipe a chronological card deck of your approved circle — no doom-scrolling, no public directory. Every username shows a live odometer streak that updates across friends' screens in under 2 seconds, backed by 1-tap emoji reactions and opt-in quiet-hours nudges.
+      </p>
+    </section>
+
+    <!-- ==================== MOMENT 3: SECTION C (tau 14.0) ==================== -->
+    <section class="moment" id="moment-c" aria-label="Honest discipline engine">
+      <div class="eyebrow">
+        <svg class="eyebrow-hex" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.4L13.7 4.7V11.3L8 14.6L2.3 11.3V4.7L8 1.4Z" stroke="#3B82F6" stroke-width="1.8" />
+        </svg>
+        <span id="sec-c-eyebrow"></span>
+      </div>
+      <h2 class="sec-h2">
+        <span class="line" id="sec-c-l1"></span>
+        <span class="line" id="sec-c-l2"></span>
+      </h2>
+      <div class="guardrail-row mono" id="guardrail-row">
+        <span class="guardrail-chip">T+1 MIDNIGHT LOCK</span>
+        <span class="guardrail-chip">2-HOUR GRACE (2 AM)</span>
+        <span class="guardrail-chip">24H HONEST SHIELD RECOVERY</span>
+        <span class="guardrail-chip">CLOUDFLARE TURNSTILE HUMAN-ONLY</span>
+      </div>
+    </section>
+
+    <!-- ==================== MOMENT 4: INTERACTIVE GRID CONSOLE (tau 19.3-22.6) ==================== -->
+    <section id="console-stage" aria-label="Interactive GRID Product Console">
+      <div class="grid-console bg-dot-grid-dark" id="grid-console">
+        <!-- Left Sidebar (Desktop) -->
+        <aside class="console-sidebar">
+          <div>
+            <div class="sb-brand">
+              <div class="sb-brand-left">
+                <svg width="16" height="21" viewBox="0 0 120 160" fill="none" style="color:#3B82F6;" aria-hidden="true">
+                  <path fill="currentColor" fill-rule="evenodd" d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+                </svg>
+                <span>GRID</span>
+              </div>
+              <span class="sb-live-tag mono">CLUB</span>
+            </div>
+
+            <div class="sb-nav" role="tablist" aria-label="Console views" style="margin-top:12px;">
+              <button class="sb-tab active" type="button" data-ctab="activity" role="tab">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
+                <span>Activity</span>
+              </button>
+              <button class="sb-tab" type="button" data-ctab="feed" role="tab">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.5L10 3.5L17 9.5V16.5H12.5V12H7.5V16.5H3V9.5Z"/></svg>
+                <span>Home Feed</span>
+              </button>
+              <button class="sb-tab" type="button" data-ctab="profile" role="tab">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="7" r="3.2"/><path d="M4.2 16.8C5.2 13.8 7.3 12.5 10 12.5C12.7 12.5 14.8 13.8 15.8 16.8"/></svg>
+                <span>Profile &amp; Circle</span>
+              </button>
+              <button class="sb-tab" type="button" data-ctab="privacy" role="tab">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5L16 5V10C16 13.8 13.4 16.8 10 18C6.6 16.8 4 13.8 4 10V5L10 2.5Z"/></svg>
+                <span>Privacy &amp; Install</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sb-bottom">
+            <button class="theme-switch-btn" type="button" data-toggle-console-theme>
+              <span data-theme-label>Dark Club</span>
+              <span class="mono" style="color:var(--cobalt-bright);display:inline-flex;align-items:center;gap:4px;">THEME <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M8 2A6 6 0 0 1 8 14V2Z" fill="currentColor"/></svg></span>
+            </button>
+            <div class="sb-club-note mono">
+              INVITE-ONLY · FREE FOREVER<br/>
+              @abhijit · 18 CLOSE FRIENDS
+            </div>
+          </div>
+        </aside>
+
+        <!-- Console Main Column -->
+        <div class="console-main">
+          <!-- KPI Row + Live Odometer + 4 Live Streak Badge States -->
+          <div class="kpi-bar">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-lbl">30-Day Consistency</span>
+                <span class="kpi-val mono">93%</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-lbl">Total XP</span>
+                <span class="kpi-val mono" id="kpi-xp-val">1,480</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-lbl">Best Streak</span>
+                <span class="kpi-val mono">24d</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-lbl">Active Time</span>
+                <span class="kpi-val mono">18h 40m</span>
+              </div>
+            </div>
+
+            <div class="streak-cluster" aria-label="Live streak odometer and states">
+              <div class="odo-badge-main mono" id="odo-badge-main" title="Live odometer streak">
+                <span style="font-size:10px;opacity:0.8;">STREAK</span>
+                <span class="odo-window"><span class="odo-num" id="odo-num">14</span></span>
+              </div>
+              <div class="streak-states-preview mono" title="4 Live Streak Badge States">
+                <span class="ss-chip ss-done" title="Completed">14</span>
+                <span class="ss-chip ss-pending" title="Pending">14</span>
+                <span class="ss-chip ss-recovery" title="24h Recovery Shield">14 <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L13.5 3.8V7.8C13.5 11.1 11.1 13.7 8 14.8C4.9 13.7 2.5 11.1 2.5 7.8V3.8L8 1.5Z" fill="#60A5FA" fill-opacity="0.25" stroke="#60A5FA" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                <span class="ss-chip ss-muted" title="0-streak Muted">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Club Access & T+1 Lock Bar -->
+          <div class="lock-strip mono">
+            <div class="lock-strip-left">
+              <span class="lock-dot" aria-hidden="true"></span>
+              <span>50 Single-Use Club Passes · T+1 Lock Active (00:00 Local) · 2h Grace Window</span>
+            </div>
+            <div class="lock-strip-actions">
+              <button class="mini-pill-btn mono" id="btn-console-sound" type="button">Sound: ON</button>
+              <a class="mini-pill-btn primary mono" href="https://grid-umber-five.vercel.app" target="_blank" rel="noopener">Open Grid →</a>
+            </div>
+          </div>
+
+          <!-- TAB 1: ACTIVITY (Default) -->
+          <div class="console-view active" data-cview="activity">
+            <div class="activity-top-grid">
+              <!-- Left Panel: 28-Day Grid Fill & 4-Week Output -->
+              <div class="panel-card">
+                <div class="panel-head">
+                  <span class="panel-title">28-Day Grid Fill &amp; 4-Week Output</span>
+                  <span class="panel-meta mono" id="matrix-meta">TAP ANY TILE TO INSPECT</span>
+                </div>
+                <div class="gridfill-layout">
+                  <div class="matrix-28" id="matrix-28"></div>
+                  <div class="week-bars-box">
+                    <div class="week-bars">
+                      <div class="wb-col"><span class="wb-pct mono">86%</span><div class="wb-pillar" style="height:86%;"></div><span class="wb-lbl mono">W1</span></div>
+                      <div class="wb-col"><span class="wb-pct mono">92%</span><div class="wb-pillar" style="height:92%;"></div><span class="wb-lbl mono">W2</span></div>
+                      <div class="wb-col"><span class="wb-pct mono">78%</span><div class="wb-pillar" style="height:78%;"></div><span class="wb-lbl mono">W3</span></div>
+                      <div class="wb-col"><span class="wb-pct mono" id="wb-w4-pct">96%</span><div class="wb-pillar" id="wb-w4-bar" style="height:96%;"></div><span class="wb-lbl mono">W4</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="legend-row mono">
+                  <span class="legend-item"><span class="legend-sw" style="background:#2563EB;"></span>Done</span>
+                  <span class="legend-item"><span class="legend-sw" style="background:#2563EB;box-shadow:inset 0 0 0 1px #60A5FA;"></span>24h Shield</span>
+                  <span class="legend-item"><span class="legend-sw" style="background:#60A5FA;"></span>Partial</span>
+                  <span class="legend-item"><span class="legend-sw" style="border:1.5px dashed #68707D;"></span>Auto Rest</span>
+                </div>
+              </div>
+
+              <!-- Right Upper Panel: Close-Friend Feed Snapshot -->
+              <div class="panel-card">
+                <div class="panel-head">
+                  <span class="panel-title">Close-Friend Feed Snapshot</span>
+                  <span class="panel-meta mono">&lt; 2s SYNC · CHRONOLOGICAL</span>
+                </div>
+                <div class="feed-list">
+                  <div class="friend-card">
+                    <div class="fc-top">
+                      <div class="fc-user">
+                        <div class="fc-ava">R</div>
+                        <div><div class="fc-name">@rohan</div><div class="fc-time mono">08:42 · 3 comments</div></div>
+                      </div>
+                      <span class="fc-streak mono">18d</span>
+                    </div>
+                    <p class="fc-text">"10k steps + 45m pull session before 9am. Locked all 4 core templates."</p>
+                    <div class="fc-bottom">
+                      <div class="react-group">
+                        <button class="r-btn" type="button">🔥 <span class="r-count">4</span></button>
+                        <button class="r-btn" type="button">💪 <span class="r-count">3</span></button>
+                        <button class="r-btn" type="button">👏 <span class="r-count">2</span></button>
+                        <button class="r-btn" type="button">⚡ <span class="r-count">5</span></button>
+                      </div>
+                      <button class="nudge-btn" type="button">Nudge</button>
+                    </div>
+                  </div>
+
+                  <div class="friend-card">
+                    <div class="fc-top">
+                      <div class="fc-user">
+                        <div class="fc-ava" style="background:#1D4ED8;">M</div>
+                        <div><div class="fc-name">@meera</div><div class="fc-time mono">09:15 · 5 comments</div></div>
+                      </div>
+                      <span class="fc-streak mono">24d</span>
+                    </div>
+                    <p class="fc-text">"Morning sunlight 15m + 2.5L water already logged. Quiet discipline."</p>
+                    <div class="fc-bottom">
+                      <div class="react-group">
+                        <button class="r-btn" type="button">🔥 <span class="r-count">6</span></button>
+                        <button class="r-btn" type="button">💪 <span class="r-count">2</span></button>
+                        <button class="r-btn" type="button">👏 <span class="r-count">4</span></button>
+                        <button class="r-btn" type="button">⚡ <span class="r-count">3</span></button>
+                      </div>
+                      <button class="nudge-btn" type="button">Nudge</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Interactive Habit Commitment Tiles -->
+            <div class="habits-section">
+              <div class="core-progress-row">
+                <span class="panel-title">Today's Core Commitments <span class="mono" style="color:var(--cobalt-soft);font-size:10.5px;">(CLICK MEDITATION TO COMPLETE DAY)</span></span>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="mono" id="core-bar-text" style="font-size:10.5px;color:var(--cobalt-soft);font-weight:700;">3 / 4 CORE · 75%</span>
+                  <div class="core-bar-track"><div class="core-bar-fill" id="core-bar-fill"></div></div>
+                </div>
+              </div>
+
+              <div class="habit-tiles-grid">
+                <button class="habit-tile checked" type="button" data-hid="strength" aria-pressed="true">
+                  <div class="ht-top">
+                    <span class="ht-check"></span>
+                    <span class="ht-xp mono">CORE · +10 XP</span>
+                  </div>
+                  <div class="ht-name">Strength Training</div>
+                  <div class="ht-meta mono">Auto Rest Day + 1×/wk Reschedule</div>
+                </button>
+
+                <button class="habit-tile checked" type="button" data-hid="steps" aria-pressed="true">
+                  <div class="ht-top">
+                    <span class="ht-check"></span>
+                    <span class="ht-xp mono">CORE · +10 XP</span>
+                  </div>
+                  <div class="ht-name">Daily Steps</div>
+                  <div class="ht-meta mono">10,000 steps target</div>
+                </button>
+
+                <button class="habit-tile checked" type="button" data-hid="sunlight" aria-pressed="true">
+                  <div class="ht-top">
+                    <span class="ht-check"></span>
+                    <span class="ht-xp mono">CORE · +10 XP</span>
+                  </div>
+                  <div class="ht-name">Sunlight &amp; Water</div>
+                  <div class="ht-meta mono">15m outdoor / 2.5L water</div>
+                </button>
+
+                <button class="habit-tile highlight-demo" type="button" data-hid="meditation" aria-pressed="false">
+                  <div class="ht-top">
+                    <span class="ht-check"></span>
+                    <span class="ht-xp mono">CORE · +10 XP</span>
+                  </div>
+                  <div class="ht-name">Meditation</div>
+                  <div class="ht-meta mono">12 min · Tap for +25 XP Perfect Day</div>
+                </button>
+              </div>
+
+              <div class="custom-note mono">
+                <span>Custom habits: Up to 3 custom habits (Binary, Duration, or Numeric) + Bonus +5 XP tier</span>
+                <span style="color:var(--cobalt-bright);">T+1 MIDNIGHT LOCK</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: HOME FEED -->
+          <div class="console-view" data-cview="feed">
+            <div class="panel-card" style="flex:1;">
+              <div class="panel-head">
+                <span class="panel-title">Chronological Close-Friend Deck</span>
+                <button class="mini-pill-btn primary mono" type="button" data-open-modal="waitlist">+ Post Update</button>
+              </div>
+              <div class="subtab-grid-2">
+                <div class="friend-card">
+                  <div class="fc-top">
+                    <div class="fc-user"><div class="fc-ava">R</div><div><div class="fc-name">@rohan</div><div class="fc-time mono">TODAY · 08:42</div></div></div>
+                    <span class="fc-streak mono">18d</span>
+                  </div>
+                  <p class="fc-text">"10k steps + 45m pull session before 9am. Zero snooze, zero excuses."</p>
+                  <div class="fc-bottom">
+                    <span class="mono" style="font-size:10px;color:var(--c-subtle);">3 comments · 100% Core</span>
+                    <button class="nudge-btn" type="button">Cheer</button>
+                  </div>
+                </div>
+                <div class="friend-card">
+                  <div class="fc-top">
+                    <div class="fc-user"><div class="fc-ava" style="background:#1D4ED8;">M</div><div><div class="fc-name">@meera</div><div class="fc-time mono">TODAY · 09:15</div></div></div>
+                    <span class="fc-streak mono">24d</span>
+                  </div>
+                  <p class="fc-text">"Morning sunlight 15m + 2.5L water logged. Recovery shield not needed this week."</p>
+                  <div class="fc-bottom">
+                    <span class="mono" style="font-size:10px;color:var(--c-subtle);">5 comments · 100% Core</span>
+                    <button class="nudge-btn" type="button">Cheer</button>
+                  </div>
+                </div>
+                <div class="friend-card">
+                  <div class="fc-top">
+                    <div class="fc-user"><div class="fc-ava" style="background:#222834;">D</div><div><div class="fc-name">@dev</div><div class="fc-time mono">TODAY · 10:04</div></div></div>
+                    <span class="ss-chip ss-pending mono">14d</span>
+                  </div>
+                  <p class="fc-text">"Strength + 10k done. Only meditation left before midnight lock."</p>
+                  <div class="fc-bottom">
+                    <span class="mono" style="font-size:10px;color:var(--c-subtle);">Quiet hours 22:00–07:00</span>
+                    <button class="nudge-btn" type="button">Send Nudge</button>
+                  </div>
+                </div>
+                <div class="info-tile" style="justify-content:center;">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">ZERO ALGORITHMS</span>
+                  <h4>Strict Chronological Deck</h4>
+                  <p>No infinite reels, no suggested strangers, no ads. Swipe through your approved circle in under 60 seconds and get back to your day.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: PROFILE & CIRCLE -->
+          <div class="console-view" data-cview="profile">
+            <div class="subtab-grid-2">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <span class="panel-title">@abhijit</span>
+                  <span class="mini-pill-btn mono">/u/abhijit</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div class="fc-ava" style="width:48px;height:48px;border-radius:14px;font-size:19px;">A</div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;text-align:center;" class="mono">
+                    <div><strong style="display:block;font-size:17px;">42</strong><span style="font-size:10px;color:var(--c-subtle);">Posts</span></div>
+                    <div><strong style="display:block;font-size:17px;">18</strong><span style="font-size:10px;color:var(--c-subtle);">Circle</span></div>
+                    <div><strong style="display:block;font-size:17px;color:var(--cobalt-soft);">14</strong><span style="font-size:10px;color:var(--c-subtle);">Streak</span></div>
+                  </div>
+                </div>
+                <p class="fc-text" style="font-size:12px;">
+                  200-char Status: "Building daily discipline with close friends. Lift heavy, 10k steps, sunlight before noon, 12m meditation before bed."
+                </p>
+                <div class="info-tile">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">MUTUAL FRIEND INTRODUCTIONS</span>
+                  <h4>Grow Your Circle Intentionally</h4>
+                  <p>Introduce two trusted friends directly inside GRID — both accept before connecting. No public search or cold DMs.</p>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <span class="panel-title">50 Single-Use Club Passes</span>
+                  <span class="mono" style="color:var(--cobalt-soft);font-size:11px;font-weight:700;">47 / 50 LEFT</span>
+                </div>
+                <div class="info-tile" style="border-color:var(--cobalt-bright);">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">ACTIVE SINGLE-USE INVITE CODE</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+                    <span class="mono" id="console-pass-code" style="font-size:20px;font-weight:700;letter-spacing:0.08em;">GRID-8K4-M2</span>
+                    <button class="mini-pill-btn primary mono" id="btn-cycle-pass" type="button">Next Pass</button>
+                  </div>
+                </div>
+                <div class="info-tile">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">VERIFIED HUMAN-ONLY</span>
+                  <h4>Cloudflare Turnstile Gate</h4>
+                  <p>Every Club Pass redemption is verified by Cloudflare Turnstile + same-origin enforcement to guarantee zero AI bots or scrapers.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: PRIVACY & INSTALL -->
+          <div class="console-view" data-cview="privacy">
+            <div class="panel-card" style="flex:1;">
+              <div class="panel-head">
+                <span class="panel-title">Privacy, Anti-Agent Defense &amp; 2-Step Install</span>
+                <span class="panel-meta mono">FREE FOREVER · ZERO TRACKERS</span>
+              </div>
+              <div class="subtab-grid-3">
+                <div class="info-tile">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">ANDROID APK</span>
+                  <h4>Direct Native Install</h4>
+                  <p>01. Download the signed APK from grid-umber-five.vercel.app.<br/>02. Allow install &amp; sign in with your Club Pass.</p>
+                </div>
+                <div class="info-tile">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">ANDROID CHROME PWA</span>
+                  <h4>2-Tap Home Screen</h4>
+                  <p>01. Open grid-umber-five.vercel.app in Chrome.<br/>02. Tap Menu (⋮) → Add to Home Screen.</p>
+                </div>
+                <div class="info-tile">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">IPHONE SAFARI</span>
+                  <h4>Full-Screen iOS PWA</h4>
+                  <p>01. Open GRID in Safari and tap the Share icon.<br/>02. Tap Add to Home Screen for instant native launch.</p>
+                </div>
+              </div>
+              <div class="subtab-grid-2" style="flex:0;">
+                <div class="info-tile">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">ANTI-AGENT GUARANTEE</span>
+                  <h4>Human-Only Infrastructure</h4>
+                  <p>Invite-only graph, same-origin enforcement, rate limiting, and Cloudflare Turnstile keep AI agents and automated scrapers out.</p>
+                </div>
+                <div class="info-tile">
+                  <span class="mono" style="font-size:10px;color:var(--cobalt-soft);">DATA OWNERSHIP</span>
+                  <h4>Private Logs, JSON Export &amp; Instant Block</h4>
+                  <p>Habit logs stay private by default. Export your full history as JSON anytime, block instantly, or permanently delete your account in one click.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile 3-Tab Dock + Theme Toggle inside Console -->
+        <div class="console-mobile-dock">
+          <button class="mdock-btn" type="button" data-ctab="feed">Home</button>
+          <button class="mdock-btn active" type="button" data-ctab="activity">Activity</button>
+          <button class="mdock-btn" type="button" data-ctab="profile">Profile</button>
+          <button class="mdock-btn" type="button" data-toggle-console-theme>Theme</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== IN-STAGE MODALS ==================== -->
+
+    <!-- Waitlist Modal -->
+    <div class="modal-backdrop" id="modal-waitlist" role="dialog" aria-modal="true" aria-labelledby="wl-title" aria-hidden="true">
+      <div class="modal-card bg-dot-grid-dark">
+        <div class="modal-head">
+          <div>
+            <div class="modal-kicker mono">INVITE-ONLY PERFORMANCE CLUB</div>
+            <h3 class="modal-title" id="wl-title">Request a Club Pass</h3>
+          </div>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close modal"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2L12 12M12 2L2 12"/></svg></button>
+        </div>
+        <div id="wl-form-view">
+          <form id="waitlist-form">
+            <div class="m-field">
+              <label for="wl-email">Email address</label>
+              <input id="wl-email" type="email" required placeholder="you@domain.com" />
+            </div>
+            <div class="m-field">
+              <label for="wl-src">How did you hear about GRID?</label>
+              <input id="wl-src" type="text" required placeholder="Close friend, running club, Strava..." />
+            </div>
+            <div class="ts-widget" id="modal-ts" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="ts-left">
+                <div class="ts-box" id="modal-ts-box"></div>
+                <span id="modal-ts-label">Verify you are human</span>
+              </div>
+              <span class="mono" style="font-size:10px;color:var(--slate);text-align:right;">CLOUDFLARE<br/>TURNSTILE</span>
+            </div>
+            <button class="btn-tactile btn-cobalt" type="submit" style="width:100%;height:46px;font-size:13.5px;">Join Waitlist</button>
+          </form>
+        </div>
+        <div id="wl-done-view" style="display:none;text-align:center;padding:12px 4px;">
+          <div style="width:48px;height:48px;border-radius:14px;background:#2563EB;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;">✓</div>
+          <h4 style="margin:0 0 8px;font-size:18px;">Human Check Passed — You're on the List</h4>
+          <p style="margin:0 0 16px;font-size:13px;color:var(--muted);">We release single-use Club Passes in small weekly cohorts to keep circles tight and bot-free.</p>
+          <button class="btn-tactile btn-cobalt" type="button" data-close-modal style="width:100%;height:44px;font-size:13px;">Return to GRID</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="priv-title" aria-hidden="true">
+      <div class="modal-card bg-dot-grid-dark">
+        <div class="modal-head">
+          <div>
+            <div class="modal-kicker mono">PRIVACY &amp; HUMAN-ONLY ARCHITECTURE</div>
+            <h3 class="modal-title" id="priv-title">Private Logs. Zero Agents.</h3>
+          </div>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close privacy dialog"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2L12 12M12 2L2 12"/></svg></button>
+        </div>
+        <div class="modal-stack">
+          <div class="modal-info-card">
+            <strong>Invite-Only Graph &amp; Private-by-Default Logs</strong>
+            <p>Zero public directories, zero algorithmic feeds, zero ads or reels. Only approved close friends see what you choose to share.</p>
+          </div>
+          <div class="modal-info-card">
+            <strong>Anti-Agent Guardrails</strong>
+            <p>Cloudflare Turnstile verification, strict same-origin enforcement, and rate limiting prevent AI bots and scrapers from entering.</p>
+          </div>
+          <div class="modal-info-card">
+            <strong>Full Ownership &amp; Instant Controls</strong>
+            <p>Export all your data in clean JSON anytime, block instantaneously, or delete your account permanently with zero dark patterns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Install Modal -->
+    <div class="modal-backdrop" id="modal-install" role="dialog" aria-modal="true" aria-labelledby="inst-title" aria-hidden="true">
+      <div class="modal-card bg-dot-grid-dark">
+        <div class="modal-head">
+          <div>
+            <div class="modal-kicker mono">2-STEP INSTALL ANYWHERE</div>
+            <h3 class="modal-title" id="inst-title">Install GRID on Your Phone</h3>
+          </div>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close install dialog"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2L12 12M12 2L2 12"/></svg></button>
+        </div>
+        <div class="modal-stack">
+          <div class="modal-info-card">
+            <strong>Android APK (Direct Native)</strong>
+            <p>01. Download the signed APK from grid-umber-five.vercel.app.<br/>02. Allow install from this source &amp; sign in with your Club Pass.</p>
+          </div>
+          <div class="modal-info-card">
+            <strong>Android Chrome PWA</strong>
+            <p>01. Open grid-umber-five.vercel.app in Chrome.<br/>02. Tap Menu (⋮) → Add to Home Screen.</p>
+          </div>
+          <div class="modal-info-card">
+            <strong>iPhone Safari PWA</strong>
+            <p>01. Open GRID in Safari and tap the Share button.<br/>02. Choose Add to Home Screen for full-screen launch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="webgl-fibres.js" charset="UTF-8"></script>
+  <script src="app.js" charset="UTF-8"></script>
+</body>
+</html>

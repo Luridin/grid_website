@@ -1,0 +1,4923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GRID — Your private club for daily discipline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,500;0,700;0,800;1,900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --obsidian-deep: #090B0F;
+      --obsidian: #0B0D11;
+      --dark-surface: #12151C;
+      --dark-border: #222834;
+      --white: #FFFFFF;
+      --light-canvas: #F5F7FA;
+      --light-border: #E3E7EF;
+      --slate: #68707D;
+      --cobalt: #2563EB;
+      --cobalt-deep: #1D4ED8;
+      --cobalt-bright: #3B82F6;
+      --cobalt-soft: #60A5FA;
+
+      /* Dynamic theme tokens (default: Dark) */
+      --ink: #FFFFFF;
+      --ink-muted: rgba(255, 255, 255, 0.72);
+      --ink-subtle: #68707D;
+      --surface: #12151C;
+      --surface-elevated: #0B0D11;
+      --border: #222834;
+      --border-lip: #090B0F;
+      --pill-bg: #12151C;
+      --pill-border: #222834;
+      --pill-lip: #090B0F;
+      --dot-color: rgba(255, 255, 255, 0.07);
+      --wave-alpha: 1;
+      --accent-ink: #60A5FA;
+      --soft-tint: rgba(255, 255, 255, 0.03);
+      --sb: 0px;
+
+      /* Phone screen theme tokens */
+      --ph-bezel-bg: #0B0D11;
+      --ph-bezel-border: #222834;
+      --ph-screen-bg: #090B0F;
+      --ph-screen-border: #1C222E;
+      --ph-card-bg: #12151C;
+      --ph-card-border: #222834;
+      --ph-card-shadow: #0F131B;
+      --ph-dock-bg: rgba(11, 13, 17, 0.96);
+      --ph-dock-border: #1E2430;
+      --ph-ink: #FFFFFF;
+      --ph-ink-muted: rgba(255, 255, 255, 0.86);
+      --ph-pill-bg: #0B0D11;
+      --ph-divider: rgba(255, 255, 255, 0.06);
+      --ph-tag-bg: rgba(37, 99, 235, 0.18);
+      --ph-tag-ink: #60A5FA;
+      --ph-tab-active: #3B82F6;
+
+      /* Hexagonal Core Plate tokens */
+      --plate-lip: #090B0F;
+      --plate-bg: #0B0D11;
+      --plate-inner-ring: #222834;
+      --plate-dot: #FFFFFF;
+      --plate-g-fill: #FFFFFF;
+      --plate-g-wire: #3B82F6;
+      --plate-rim-mid: #222834;
+      --plate-rim-end: #12151C;
+    }
+
+    html.light {
+      --ink: #0B0D11;
+      --ink-muted: rgba(11, 13, 17, 0.72);
+      --ink-subtle: #68707D;
+      --surface: #FFFFFF;
+      --surface-elevated: #F5F7FA;
+      --border: #E3E7EF;
+      --border-lip: #D0D7E5;
+      --pill-bg: #FFFFFF;
+      --pill-border: #E3E7EF;
+      --pill-lip: #D0D7E5;
+      --dot-color: rgba(11, 13, 17, 0.08);
+      --wave-alpha: 0.92;
+      --accent-ink: #2563EB;
+      --soft-tint: rgba(11, 13, 17, 0.03);
+
+      /* Phone screen light mode tokens */
+      --ph-bezel-bg: #0B0D11;
+      --ph-bezel-border: #222834;
+      --ph-screen-bg: #F5F7FA;
+      --ph-screen-border: #E3E7EF;
+      --ph-card-bg: #FFFFFF;
+      --ph-card-border: #E3E7EF;
+      --ph-card-shadow: #E3E7EF;
+      --ph-dock-bg: #FFFFFF;
+      --ph-dock-border: #E3E7EF;
+      --ph-ink: #0B0D11;
+      --ph-ink-muted: rgba(11, 13, 17, 0.78);
+      --ph-pill-bg: #F5F7FA;
+      --ph-divider: rgba(11, 13, 17, 0.08);
+      --ph-tag-bg: rgba(37, 99, 235, 0.1);
+      --ph-tag-ink: #2563EB;
+      --ph-tab-active: #2563EB;
+
+      /* Hexagonal Core Plate ceramic-light tokens */
+      --plate-lip: #D0D7E5;
+      --plate-bg: #FFFFFF;
+      --plate-inner-ring: #E3E7EF;
+      --plate-dot: #0B0D11;
+      --plate-g-fill: #0B0D11;
+      --plate-g-wire: #2563EB;
+      --plate-rim-mid: #E3E7EF;
+      --plate-rim-end: #D0D7E5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      touch-action: none;
+      background: var(--obsidian-deep);
+      color: var(--ink);
+      font-family: "Inter", "SF Pro Display", system-ui, -apple-system, sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Safe-area probe */
+    #sb-probe {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: env(safe-area-inset-bottom, 0px);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* Full-screen backdrops */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #bg-base {
+      z-index: 0;
+      background:
+        radial-gradient(120% 120% at 8% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(9, 11, 15, 0) 78%),
+        radial-gradient(120% 120% at 8% 0%, #12151C 0%, #090B0F 78%);
+    }
+
+    #bg-flood {
+      z-index: 1;
+      clip-path: circle(0px at 75% 75%);
+      will-change: clip-path;
+    }
+
+    #bg-dots {
+      z-index: 2;
+      background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+      background-size: 20px 20px;
+      transition: background-image 0.25s ease;
+    }
+
+    #bg-grain {
+      z-index: 3;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* Confetti & flying tile canvas overlay */
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Main Stage */
+    .stage {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 1344px;
+      height: 752px;
+      transform-origin: 0 0;
+      z-index: 10;
+    }
+
+    /* Art group */
+    .art {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1344px;
+      height: 752px;
+      transform-origin: 0 0;
+      visibility: hidden;
+    }
+
+    .art.ready {
+      visibility: visible;
+    }
+
+    .layer-pos {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .layer-px, .layer-float, .layer-anim {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    /* Layer 1: Telemetry Module (608, 92, 244x244) */
+    #pos-telemetry {
+      left: 608px;
+      top: 92px;
+      width: 244px;
+      height: 244px;
+      z-index: 10;
+    }
+
+    .telemetry-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-bottom: 4px solid var(--border);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(59, 130, 246, 0.08);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    html.light .telemetry-card {
+      box-shadow: 0 18px 38px rgba(11, 13, 17, 0.08), 0 2px 6px rgba(11, 13, 17, 0.04);
+    }
+
+    .telemetry-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cobalt-bright), transparent);
+      opacity: 0.7;
+    }
+
+    .tm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tm-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .tm-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cobalt-bright);
+      box-shadow: 0 0 8px var(--cobalt-bright);
+    }
+
+    .tm-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 99px;
+      background: rgba(37, 99, 235, 0.16);
+      color: var(--cobalt-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    html.light .tm-badge {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--cobalt);
+    }
+
+    .tm-badge.solid {
+      background: var(--cobalt);
+      color: var(--white);
+      border-color: var(--cobalt);
+    }
+
+    /* Telemetry inner widgets */
+    .tm-circle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 6px 0;
+    }
+
+    .tm-member {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 9px;
+      border-radius: 11px;
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    }
+
+    .tm-member:hover {
+      border-color: var(--cobalt-bright);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .tm-member:active {
+      transform: scale(0.98);
+    }
+
+    .tm-member-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tm-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--obsidian);
+      border: 1px solid var(--dark-border);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tm-avatar.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt-bright);
+    }
+
+    .tm-handle {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tm-streak-mini {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--cobalt);
+      color: var(--white);
+    }
+
+    .tm-streak-mini.pending {
+      background: transparent;
+      color: var(--accent-ink);
+      border: 1px solid var(--cobalt-bright);
+    }
+
+    .tm-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate);
+      letter-spacing: 0.06em;
+    }
+
+    /* Telemetry Pillar 02: Interactive Habit Toggle */
+    .tm-habit-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1.5px solid var(--cobalt-bright);
+      border-bottom: 3px solid var(--cobalt-deep);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .tm-habit-btn:hover {
+      background: rgba(37, 99, 235, 0.18);
+    }
+
+    .tm-habit-btn:active {
+      transform: translateY(1px);
+    }
+
+    .tm-habit-btn.done {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: var(--cobalt);
+    }
+
+    .tm-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--cobalt-bright);
+      background: var(--surface-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tm-habit-btn.done .tm-check {
+      background: var(--cobalt);
+      border-color: var(--cobalt-soft);
+    }
+
+    .tm-tile-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--soft-tint);
+      border: 1px solid var(--border);
+    }
+
+    .tm-today-square {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--cobalt-bright);
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .tm-today-square.lit {
+      border-style: solid;
+      border-color: var(--cobalt-soft);
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.7);
+    }
+
+    .tm-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .tm-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--cobalt), var(--cobalt-soft));
+      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Telemetry Pillar 03 (Light Mode) */
+    .tm-lock-clock {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .tm-timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+      margin: 4px 0;
+    }
+
+    .tm-tl-step {
+      padding: 6px 5px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tm-tl-step.active {
+      border-color: var(--cobalt);
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--cobalt);
+    }
+
+    /* Telemetry Pillar 04 (28-day mini) */
+    .tm-big-stat {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .tm-mini-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .tm-strip-cell {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tm-strip-cell:hover {
+      transform: scale(1.12);
+    }
+
+    .tm-strip-cell.done { background: var(--cobalt); }
+    .tm-strip-cell.shield { background: var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt-soft); }
+    .tm-strip-cell.partial { background: var(--cobalt-soft); }
+    .tm-strip-cell.rest { background: transparent; border: 1.5px dashed var(--slate); }
+
+    /* Telemetry Pillar 05 (Club Pass) */
+    .tm-pass-ticket {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--cobalt-bright);
+      border-bottom: 3px solid var(--cobalt-deep);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .tm-pass-ticket:hover {
+      border-color: var(--cobalt-soft);
+    }
+
+    .tm-pass-ticket:active {
+      transform: scale(0.98);
+    }
+
+    /* Layer 2: Kinetic Grid-Wave (0, 117, 909x565) */
+    #pos-wave {
+      left: 0;
+      top: 117px;
+      width: 909px;
+      height: 565px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    #anim-wave {
+      transform-origin: 97% 88%;
+      opacity: var(--wave-alpha);
+    }
+
+    /* Layer 3: Ambient Precision Nodes */
+    .pos-node {
+      z-index: 25;
+      pointer-events: none;
+      color: var(--ink);
+    }
+
+    /* Layer 4: Headline inside .art */
+    #pos-headline {
+      left: 60px;
+      top: 158px;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    #headline {
+      margin: 0;
+      font-family: "Inter", "SF Pro Display", system-ui, sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 154px;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink);
+      transform-origin: 0 0;
+      transform: rotate(-9.5deg);
+      transition: color 0.2s ease;
+    }
+
+    #headline .line {
+      display: block;
+      overflow: hidden;
+      padding: 0.09em 0.12em 0.02em 0.02em;
+      margin: -0.09em -0.12em -0.02em -0.02em;
+      width: max-content;
+    }
+
+    #headline .line:nth-child(2) {
+      margin-left: 0.24em;
+    }
+
+    #headline .char {
+      display: inline-block;
+      transform-origin: bottom center;
+      pointer-events: auto;
+      cursor: default;
+      will-change: transform;
+    }
+
+    /* Layer 5: Ten Floating Micro-Tiles */
+    .pos-tile {
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .micro-tile {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      text-align: center;
+      color: var(--ink);
+      overflow: hidden;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    html.light .micro-tile {
+      box-shadow: 0 12px 24px rgba(11, 13, 17, 0.08);
+    }
+
+    .micro-tile.cobalt {
+      background: var(--cobalt);
+      border-color: var(--cobalt-bright);
+      border-bottom-color: var(--cobalt-deep);
+      color: var(--white);
+    }
+
+    .micro-tile.outlined {
+      background: var(--surface);
+      border: 1.5px solid var(--cobalt-bright);
+      border-bottom: 3px solid var(--cobalt);
+    }
+
+    .micro-tile.dashed {
+      background: var(--surface);
+      border: 1.5px dashed var(--cobalt-bright);
+      border-bottom: 3px solid var(--cobalt);
+    }
+
+    .micro-tile.muted {
+      color: var(--slate);
+    }
+
+    .mt-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .mt-val.sm {
+      font-size: 13px;
+      line-height: 1.1;
+    }
+
+    .mt-val.emoji {
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    .mt-label {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      line-height: 1.15;
+    }
+
+    .mt-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mt-swatch.done { background: var(--cobalt); }
+    .mt-swatch.partial { background: var(--cobalt-soft); }
+    .mt-swatch.rest { border: 1.5px dashed var(--slate); background: transparent; }
+    .mt-swatch.today { background: var(--cobalt); box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.45); }
+
+    /* Layer 6: Mobile Device Frame (671, 356, 321x396) */
+    #pos-phone {
+      left: 671px;
+      top: 356px;
+      width: 321px;
+      height: 396px;
+      z-index: 50;
+    }
+
+    .phone-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px 36px 24px 24px;
+      background: #0B0D11;
+      border: 2px solid #222834;
+      box-shadow:
+        0 30px 65px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.6);
+      padding: 10px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    html.light .phone-frame {
+      box-shadow:
+        0 26px 56px rgba(11, 13, 17, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .phone-screen {
+      flex: 1;
+      border-radius: 26px 26px 18px 18px;
+      background: var(--ph-screen-bg);
+      border: 1px solid var(--ph-screen-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      color: var(--ph-ink);
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .phone-status {
+      height: 28px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .phone-notch {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 18px;
+      border-radius: 99px;
+      background: #0B0D11;
+      border: 1px solid #1E2430;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 7px;
+    }
+
+    .phone-notch::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1B2335;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 6px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-dock {
+      height: 46px;
+      border-top: 1px solid var(--ph-dock-border);
+      background: var(--ph-dock-bg);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      padding: 0 10px;
+      flex-shrink: 0;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dock-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #68707D;
+    }
+
+    .dock-tab.active {
+      color: var(--ph-tab-active);
+    }
+
+    /* Phone internal components */
+    .ph-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ph-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ph-ink);
+    }
+
+    .ph-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--ph-tag-bg);
+      color: var(--ph-tag-ink);
+    }
+
+    /* Pillar 01: Friend deck card */
+    .deck-card {
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+      border-bottom: 3px solid var(--ph-card-border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    html.light .deck-card {
+      box-shadow: 0 8px 18px rgba(11, 13, 17, 0.08);
+    }
+
+    .deck-shadow {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: -7px;
+      height: 10px;
+      border-radius: 0 0 12px 12px;
+      background: var(--ph-card-shadow);
+      border: 1px solid var(--ph-card-border);
+      border-top: none;
+      z-index: -1;
+    }
+
+    .deck-user {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .deck-user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deck-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2563EB, #1D4ED8);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deck-handle {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ph-ink);
+      line-height: 1.1;
+    }
+
+    .deck-time {
+      font-size: 9.5px;
+      color: #68707D;
+    }
+
+    .deck-streak {
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .deck-copy {
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--ph-ink-muted);
+      margin: 0;
+    }
+
+    .deck-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .deck-dot {
+      width: 14px;
+      height: 5px;
+      border-radius: 99px;
+      background: #2563EB;
+    }
+
+    .deck-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .react-pill {
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: var(--ph-pill-bg);
+      border: 1px solid var(--ph-card-border);
+      color: var(--ph-ink);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .react-pill:hover {
+      border-color: #3B82F6;
+    }
+
+    .react-pill.reacted {
+      background: #2563EB;
+      border-color: #60A5FA;
+      color: #FFFFFF;
+    }
+
+    .deck-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #68707D;
+      padding-top: 4px;
+      border-top: 1px solid var(--ph-divider);
+    }
+
+    .fab-post {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: #2563EB;
+      border: none;
+      border-bottom: 3px solid #1D4ED8;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Pillar 02: Activity checklist */
+    .ph-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ph-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #68707D;
+    }
+
+    .ph-habit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ph-habit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5.5px 8px;
+      border-radius: 10px;
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .ph-habit-row:hover {
+      border-color: #3B82F6;
+    }
+
+    .ph-habit-row.checked {
+      border-color: rgba(37, 99, 235, 0.45);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .ph-habit-row.bonus {
+      border-style: dashed;
+    }
+
+    .ph-habit-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .ph-checkbox {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1.5px solid #3B82F6;
+      background: var(--ph-pill-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ph-habit-row.checked .ph-checkbox {
+      background: #2563EB;
+      border-color: #60A5FA;
+    }
+
+    .ph-habit-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ph-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ph-habit-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #68707D;
+      white-space: nowrap;
+    }
+
+    .ph-habit-sub.xp {
+      color: var(--accent-ink);
+    }
+
+    /* Pillar 03: Discipline rules */
+    .rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-card {
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+      border-bottom: 2.5px solid var(--ph-card-border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .rule-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ph-ink);
+      line-height: 1.15;
+    }
+
+    .rule-sub {
+      font-size: 9.5px;
+      color: #68707D;
+    }
+
+    .rule-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--ph-tag-bg);
+      color: var(--ph-tag-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rule-icon.solid {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    /* Pillar 04: 28-Day Grid Fill */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+    }
+
+    .matrix-cell {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .matrix-cell:hover {
+      transform: scale(1.12);
+    }
+
+    .matrix-cell.done { background: #2563EB; }
+    .matrix-cell.shield { background: #2563EB; box-shadow: inset 0 0 0 1px #60A5FA; }
+    .matrix-cell.partial { background: #60A5FA; }
+    .matrix-cell.rest { background: transparent; border: 1.5px dashed #68707D; }
+    .matrix-cell.selected { box-shadow: 0 0 0 2px var(--ph-ink); }
+
+    .bars-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      align-items: end;
+      height: 36px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #3B82F6, #2563EB);
+    }
+
+    .bar-lbl {
+      font-size: 8.5px;
+      color: #68707D;
+      font-weight: 700;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .stat-box {
+      padding: 5px 6px;
+      border-radius: 9px;
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ph-ink);
+    }
+
+    .stat-box span {
+      font-size: 8.5px;
+      color: #68707D;
+      text-transform: uppercase;
+    }
+
+    /* Pillar 05: Profile & Club Passes */
+    .prof-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prof-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--ph-card-bg);
+      border: 1.5px solid #3B82F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ph-ink);
+      flex-shrink: 0;
+    }
+
+    .prof-counts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .prof-counts strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ph-ink);
+    }
+
+    .prof-counts span {
+      font-size: 9px;
+      color: #68707D;
+    }
+
+    .prof-bio {
+      font-size: 10.5px;
+      line-height: 1.32;
+      color: var(--ph-ink-muted);
+      margin: 0;
+    }
+
+    .prof-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+      border-radius: 9px;
+      padding: 2px;
+    }
+
+    .prof-tab {
+      text-align: center;
+      padding: 4px 0;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 7px;
+      color: #68707D;
+      cursor: pointer;
+    }
+
+    .prof-tab.active {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .pass-card {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--ph-card-bg);
+      border: 1px solid var(--ph-card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .turnstile-badge {
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--ph-tag-bg);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--ph-tag-ink);
+    }
+
+    /* Layer 7: Hexagonal G Core Plate (797, 381, 466x466) */
+    #pos-plate {
+      left: 797px;
+      top: 381px;
+      width: 466px;
+      height: 466px;
+      z-index: 60;
+    }
+
+    #anim-plate {
+      cursor: pointer;
+      transform-origin: center center;
+    }
+
+    .hex-plate-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.62));
+    }
+
+    html.light .hex-plate-svg {
+      filter: drop-shadow(0 22px 42px rgba(11, 13, 17, 0.25));
+    }
+
+    @keyframes sheenSweep {
+      0%, 78% { transform: translateX(-520px) skewX(-22deg); opacity: 0; }
+      82% { opacity: 0.36; }
+      94% { transform: translateX(520px) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(520px) skewX(-22deg); opacity: 0; }
+    }
+
+    .plate-sheen-bar {
+      animation: sheenSweep 5s ease-in-out infinite;
+    }
+
+    .reduced-motion .plate-sheen-bar {
+      animation: none;
+      opacity: 0;
+    }
+
+    /* Layer 8: Precision Seal (1044, 315, 105x104) */
+    #pos-seal {
+      left: 1044px;
+      top: 315px;
+      width: 105px;
+      height: 104px;
+      z-index: 70;
+      pointer-events: none;
+    }
+
+    .seal-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.32));
+    }
+
+    .seal-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .seal-shape {
+      fill: var(--cobalt);
+      transition: fill 0.2s ease;
+    }
+
+    html.light .seal-shape {
+      fill: var(--obsidian);
+    }
+
+    .seal-text {
+      position: relative;
+      z-index: 2;
+      font-family: "Inter", "SF Pro Display", system-ui, sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-align: center;
+      transform: rotate(-6deg);
+    }
+
+    /* ==================== UI ELEMENTS (WIDE) ==================== */
+
+    /* Logo: left 55, top 20, 187x44 */
+    .ui-logo {
+      position: absolute;
+      left: 55px;
+      top: 20px;
+      width: 187px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      z-index: 80;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .ui-logo:hover {
+      opacity: 0.86;
+    }
+
+    .ui-logo svg {
+      width: 26px;
+      height: 35px;
+      flex-shrink: 0;
+      color: var(--cobalt-bright);
+    }
+
+    html.light .ui-logo svg {
+      color: var(--cobalt);
+    }
+
+    .ui-logo-word {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      line-height: 1;
+    }
+
+    /* Nav: left 480, top 34, gap 42 */
+    .ui-nav {
+      position: absolute;
+      left: 480px;
+      top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      z-index: 80;
+    }
+
+    .hide-nav .ui-nav {
+      display: none;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 0 0 10px 0;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--cobalt-bright);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.1, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Top-right Theme Toggle + Open App / Live Streak cluster */
+    .ui-top-right {
+      position: absolute;
+      right: 83px;
+      top: 16px;
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle-pill {
+      height: 53px;
+      padding: 0 16px;
+      border-radius: 99px;
+      background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border);
+      border-bottom: 4px solid var(--pill-border);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    html.light .theme-toggle-pill {
+      box-shadow: 0 10px 24px rgba(11, 13, 17, 0.08);
+    }
+
+    .theme-toggle-pill:hover {
+      border-color: var(--cobalt-bright);
+      transform: scale(1.04);
+    }
+
+    .theme-toggle-pill:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .theme-toggle-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--cobalt-bright);
+      flex-shrink: 0;
+    }
+
+    .theme-icon-sun { display: none; }
+    .theme-icon-moon { display: inline-flex; }
+    html.light .theme-icon-sun { display: inline-flex; }
+    html.light .theme-icon-moon { display: none; }
+
+    .ui-app-pill-wrap {
+      position: relative;
+    }
+
+    .ui-app-pill {
+      min-width: 188px;
+      height: 53px;
+      padding: 0 12px 0 18px;
+      border-radius: 99px;
+      background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border);
+      border-bottom: 4px solid var(--pill-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--ink);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    html.light .ui-app-pill {
+      box-shadow: 0 10px 24px rgba(11, 13, 17, 0.08);
+    }
+
+    .ui-app-pill:hover {
+      transform: scale(1.04);
+    }
+
+    .ui-app-pill:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .pulse-dot {
+      width: 16px;
+      height: 16px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cobalt-bright);
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--cobalt-bright);
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.5); opacity: 0.85; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    .reduced-motion .pulse-dot::after {
+      animation: none;
+      opacity: 0.4;
+    }
+
+    .app-pill-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-pill-icon-mobile {
+      display: none;
+    }
+
+    .streak-chip {
+      min-width: 36px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 99px;
+      background: var(--cobalt);
+      border: none;
+      color: var(--white);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .streak-chip:hover {
+      background: var(--cobalt-bright);
+    }
+
+    .streak-chip.muted-sound {
+      background: var(--dark-border);
+      color: var(--slate);
+    }
+
+    html.light .streak-chip.muted-sound {
+      background: var(--light-border);
+      color: var(--slate);
+    }
+
+    .odo-viewport {
+      height: 18px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .odo-val {
+      display: inline-block;
+      line-height: 18px;
+    }
+
+    .sound-tooltip {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .sound-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Label row: left 56, top 94, gap 12 */
+    .ui-label-row {
+      position: absolute;
+      left: 56px;
+      top: 94px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      z-index: 80;
+    }
+
+    .ui-label-row svg {
+      width: 11px;
+      height: 14px;
+      color: var(--cobalt-bright);
+      flex-shrink: 0;
+    }
+
+    .label-rule {
+      width: 28px;
+      height: 1.5px;
+      background: var(--slate);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    #pillar-counter {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Description: left 56, bottom 110, width 380 */
+    .ui-desc-block {
+      position: absolute;
+      left: 56px;
+      bottom: 110px;
+      width: 380px;
+      z-index: 80;
+    }
+
+    #pillar-desc {
+      margin: 0;
+      font-weight: 500;
+      font-size: 15.5px;
+      line-height: 1.44;
+      min-height: 46px;
+      color: var(--ink-muted);
+    }
+
+    .ui-sub-actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .link-invite {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .link-invite:hover {
+      color: var(--cobalt-bright);
+    }
+
+    .link-signin {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .link-signin:hover {
+      color: var(--ink);
+    }
+
+    /* Controls: left 56, bottom 25, gap 12 */
+    .ui-controls {
+      position: absolute;
+      left: 56px;
+      bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 80;
+    }
+
+    .invite-input-wrap {
+      position: relative;
+      display: flex;
+    }
+
+    .invite-input {
+      width: 216px;
+      height: 53px;
+      border-radius: 99px;
+      background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border);
+      border-bottom: 4px solid var(--pill-border);
+      padding: 0 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .invite-input::placeholder {
+      color: var(--slate);
+      opacity: 0.9;
+    }
+
+    .invite-input:focus {
+      border-color: var(--cobalt-bright);
+      box-shadow: 0 0 0 2px var(--cobalt-bright);
+    }
+
+    .invite-error-hint {
+      position: absolute;
+      left: 14px;
+      bottom: calc(100% + 8px);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--cobalt-bright);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .invite-error-hint.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .cta-btn {
+      height: 53px;
+      padding: 0 28px;
+      border-radius: 99px;
+      background: var(--cobalt);
+      border: none;
+      border-bottom: 4px solid var(--cobalt-deep);
+      color: var(--white);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 15.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
+      transition: background 0.35s cubic-bezier(0.2, 0.7, 0.1, 1), transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1), border-bottom-width 0.1s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--cobalt-bright);
+      transform: translateY(-2px);
+    }
+
+    .cta-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .cta-sep {
+      width: 1.5px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .cta-label-mobile {
+      display: none;
+    }
+
+    /* Pillar Selector: right 34, top 216, width 73, gap 5 */
+    .ui-selector {
+      position: absolute;
+      right: 34px;
+      top: 216px;
+      width: 73px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 80;
+    }
+
+    .sel-btn {
+      width: 73px;
+      height: 68px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      outline: none;
+    }
+
+    .sel-dot {
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: var(--cobalt-bright);
+      box-shadow: 0 0 10px var(--cobalt-bright);
+      transform: scale(0);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sel-btn.active .sel-dot {
+      transform: scale(1);
+    }
+
+    .sel-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: var(--pill-bg);
+      border: 1.5px solid var(--pill-border);
+      border-bottom: 3px solid var(--pill-border);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.55;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .sel-btn:hover .sel-badge {
+      opacity: 0.92;
+      transform: scale(1.1) rotate(-6deg);
+    }
+
+    .sel-btn.active .sel-badge {
+      opacity: 1;
+      border-color: var(--cobalt-bright);
+      border-bottom-color: var(--cobalt);
+      color: var(--cobalt-bright);
+      transform: scale(1.16);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.25);
+    }
+
+    html.light .sel-btn.active .sel-badge {
+      color: var(--cobalt);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    .sel-btn:focus-visible .sel-badge {
+      outline: 2px solid var(--cobalt-bright);
+      outline-offset: 2px;
+    }
+
+    /* Arrows: right 51, top 171 and top 583, 42x42 */
+    .ui-arrow {
+      position: absolute;
+      right: 51px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1.6px solid var(--border);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 80;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.15s ease;
+    }
+
+    #btn-prev { top: 171px; }
+    #btn-next { top: 583px; }
+
+    .ui-arrow:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: var(--white);
+    }
+
+    .ui-arrow:active {
+      transform: scale(0.9);
+    }
+
+    /* ==================== PHONE / PORTRAIT LAYOUT (html.m) ==================== */
+    html.m .ui-nav,
+    html.m .ui-arrow,
+    html.m .link-signin {
+      display: none;
+    }
+
+    html.m .ui-logo {
+      left: 22px;
+      top: 20px;
+      width: 118px;
+      height: 34px;
+      gap: 8px;
+    }
+
+    html.m .ui-logo svg {
+      width: 21px;
+      height: 28px;
+    }
+
+    html.m .ui-logo-word {
+      font-size: 18px;
+    }
+
+    html.m .ui-top-right {
+      right: 20px;
+      top: 14px;
+      gap: 8px;
+    }
+
+    html.m .theme-toggle-pill {
+      width: 46px;
+      height: 46px;
+      padding: 0;
+    }
+
+    html.m .theme-toggle-label {
+      display: none;
+    }
+
+    html.m .ui-app-pill {
+      min-width: 0;
+      height: 46px;
+      padding: 0 12px 0 14px;
+      gap: 8px;
+    }
+
+    html.m .app-pill-text {
+      font-size: 0;
+    }
+
+    html.m .app-pill-icon-mobile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    html.m .ui-label-row {
+      left: 24px;
+      top: 84px;
+      font-size: 10.5px;
+      gap: 10px;
+    }
+
+    html.m .label-rule {
+      width: 16px;
+    }
+
+    html.m .ui-desc-block {
+      left: 24px;
+      bottom: calc(150px + var(--sb));
+      width: 290px;
+    }
+
+    html.m #pillar-desc {
+      font-size: 14px;
+      line-height: 1.38;
+      min-height: 58px;
+    }
+
+    html.m .ui-sub-actions {
+      margin-top: 8px;
+    }
+
+    html.m .ui-selector {
+      left: 20px;
+      right: auto;
+      top: auto;
+      bottom: calc(84px + var(--sb));
+      width: auto;
+      flex-direction: row;
+      gap: 4px;
+    }
+
+    html.m .sel-btn {
+      width: 52px;
+      height: 48px;
+    }
+
+    html.m .sel-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+
+    html.m .sel-dot {
+      left: 50%;
+      top: auto;
+      bottom: -6px;
+      margin-top: 0;
+      margin-left: -3px;
+    }
+
+    html.m .ui-controls {
+      left: 24px;
+      right: 24px;
+      bottom: calc(20px + var(--sb));
+      gap: 12px;
+    }
+
+    html.m .invite-input-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    html.m .invite-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 16px;
+      font-size: 13.5px;
+    }
+
+    html.m .cta-btn {
+      width: 118px;
+      height: 52px;
+      padding: 0 14px;
+      gap: 8px;
+      font-size: 14.5px;
+      flex-shrink: 0;
+    }
+
+    html.m .cta-btn:hover {
+      transform: none;
+    }
+
+    html.m .cta-label-wide {
+      display: none;
+    }
+
+    html.m .cta-label-mobile {
+      display: inline;
+    }
+
+    /* ==================== IN-STAGE MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 11, 15, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, background 0.25s ease;
+    }
+
+    html.light .modal-backdrop {
+      background: rgba(245, 247, 250, 0.72);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 460px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-bottom: 4px solid var(--border);
+      color: var(--ink);
+      padding: 24px;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cobalt-bright);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: var(--white);
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .modal-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .modal-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border);
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--cobalt-bright);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .turnstile-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .turnstile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .turnstile-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .turnstile-box.verified .turnstile-check {
+      background: var(--cobalt);
+      border-color: var(--cobalt-bright);
+    }
+
+    .turnstile-brand {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    .modal-submit {
+      width: 100%;
+      height: 48px;
+      border-radius: 99px;
+      background: var(--cobalt);
+      border: none;
+      border-bottom: 4px solid var(--cobalt-deep);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .modal-submit:hover {
+      background: var(--cobalt-bright);
+    }
+
+    .modal-submit:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .install-cards, .privacy-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-card {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border);
+      border-bottom: 3px solid var(--border);
+    }
+
+    .info-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .info-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .info-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(37, 99, 235, 0.16);
+      color: var(--cobalt-bright);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .step-list b {
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      margin-right: 6px;
+      color: var(--cobalt-bright);
+    }
+
+    .confirm-state {
+      text-align: center;
+      padding: 16px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .confirm-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--cobalt);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Focus rings */
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--cobalt-bright);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="sb-probe" aria-hidden="true"></div>
+
+  <!-- Full-viewport backdrop layers -->
+  <div id="bg-base" class="bg-layer" aria-hidden="true"></div>
+  <div id="bg-flood" class="bg-layer" aria-hidden="true"></div>
+  <div id="bg-dots" class="bg-layer" aria-hidden="true"></div>
+  <div id="bg-grain" class="bg-layer" aria-hidden="true"></div>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <main class="stage" id="stage" aria-label="GRID product showcase">
+    <!-- ==================== PRODUCT ART GROUP ==================== -->
+    <div class="art" id="art">
+      <!-- 1. Floating Telemetry Module (608, 92, 244x244) -->
+      <div class="layer-pos" id="pos-telemetry">
+        <div class="layer-px" data-depth="18">
+          <div class="layer-float" id="float-telemetry">
+            <div class="layer-anim" id="anim-telemetry"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Kinetic Grid-Wave (0, 117, 909x565) -->
+      <div class="layer-pos" id="pos-wave">
+        <div class="layer-px" data-depth="6">
+          <div class="layer-float" id="float-wave">
+            <div class="layer-anim" id="anim-wave">
+              <svg viewBox="0 0 909 565" width="909" height="565" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waveMouthGlow" cx="97%" cy="88%" r="72%" fx="97%" fy="88%">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.48" />
+                    <stop offset="38%" stop-color="#2563EB" stop-opacity="0.22" />
+                    <stop offset="76%" stop-color="#60A5FA" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="waveLineGrad" x1="882" y1="497" x2="20" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.9" />
+                    <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="waveTrailGrad" x1="875" y1="492" x2="110" y2="230" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.95" />
+                    <stop offset="55%" stop-color="#2563EB" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0.08" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ambient fan glow -->
+                <path d="M882 497 L25 90 Q10 290 60 545 L882 497 Z" fill="url(#waveMouthGlow)" />
+
+                <!-- Radiating perspective cobalt gridlines from (882, 497) -->
+                <g stroke="url(#waveLineGrad)" stroke-width="1.25">
+                  <path d="M882 497 Q600 290 120 42" />
+                  <path d="M882 497 Q575 325 46 126" />
+                  <path d="M882 497 Q555 365 18 228" />
+                  <path d="M882 497 Q545 408 8 332" />
+                  <path d="M882 497 Q550 452 24 434" />
+                  <path d="M882 497 Q580 495 90 526" />
+                  <path d="M882 497 Q665 245 350 18" stroke-opacity="0.55" />
+                  <path d="M882 497 Q735 220 535 16" stroke-opacity="0.35" />
+                </g>
+
+                <!-- Concentric glowing data arcs -->
+                <g stroke="#3B82F6" fill="none">
+                  <path d="M740 538 A152 152 0 0 1 835 352" stroke-width="1.5" stroke-opacity="0.65" />
+                  <path d="M624 544 A272 272 0 0 1 785 244" stroke-width="1.35" stroke-opacity="0.5" stroke-dasharray="6 6" />
+                  <path d="M482 542 A412 412 0 0 1 696 146" stroke-width="1.2" stroke-opacity="0.38" />
+                  <path d="M335 530 A560 560 0 0 1 562 72" stroke-width="1.1" stroke-opacity="0.24" stroke-dasharray="4 8" />
+                  <path d="M180 502 A712 712 0 0 1 405 38" stroke-width="1" stroke-opacity="0.14" />
+                </g>
+
+                <!-- 7-day blue Grid Fill perspective trail sweeping leftward -->
+                <g>
+                  <path d="M882 497 C710 435 470 345 145 268" stroke="url(#waveTrailGrad)" stroke-width="3" stroke-linecap="round" />
+                  <path d="M882 497 C695 478 485 430 198 388" stroke="#60A5FA" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="3 5" />
+
+                  <!-- 7 perspective cobalt grid fill blocks along the arc -->
+                  <rect x="782" y="450" width="24" height="24" rx="5" transform="rotate(-18 782 450)" fill="#2563EB" stroke="#60A5FA" stroke-width="1.2" />
+                  <rect x="698" y="416" width="22" height="22" rx="5" transform="rotate(-15 698 416)" fill="#2563EB" stroke="#60A5FA" stroke-width="1.1" opacity="0.94" />
+                  <rect x="614" y="384" width="20" height="20" rx="4.5" transform="rotate(-12 614 384)" fill="#3B82F6" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1" opacity="0.88" />
+                  <rect x="526" y="352" width="18" height="18" rx="4" transform="rotate(-10 526 352)" fill="#2563EB" opacity="0.78" />
+                  <rect x="438" y="324" width="16" height="16" rx="4" transform="rotate(-8 438 324)" fill="#60A5FA" opacity="0.68" />
+                  <rect x="348" y="300" width="14" height="14" rx="3.5" transform="rotate(-6 348 300)" fill="#3B82F6" opacity="0.5" />
+                  <rect x="258" y="280" width="12" height="12" rx="3" transform="rotate(-5 258 280)" fill="#60A5FA" opacity="0.34" />
+                </g>
+
+                <!-- Precision intersection nodes -->
+                <g fill="#60A5FA">
+                  <circle cx="748" cy="402" r="2.8" opacity="0.9" />
+                  <circle cx="628" cy="340" r="2.4" opacity="0.75" />
+                  <circle cx="496" cy="292" r="2.2" opacity="0.6" />
+                  <circle cx="384" cy="412" r="2.2" opacity="0.55" />
+                  <circle cx="268" cy="364" r="2" opacity="0.4" />
+                  <circle cx="578" cy="466" r="2.5" opacity="0.72" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Five Ambient Precision Nodes (populated by JS) -->
+      <div id="nodes-container"></div>
+
+      <!-- 4. Giant Two-Line Tilted Headline -->
+      <div class="layer-pos" id="pos-headline">
+        <div class="layer-px" data-depth="-5">
+          <h1 id="headline" aria-live="polite"></h1>
+        </div>
+      </div>
+
+      <!-- 5. Ten Floating Micro-Tiles (populated by JS) -->
+      <div id="tiles-container"></div>
+
+      <!-- 6. Mobile Device Frame (671, 356, 321x396) -->
+      <div class="layer-pos" id="pos-phone">
+        <div class="layer-px" data-depth="9">
+          <div class="layer-anim" id="anim-phone">
+            <div class="phone-frame">
+              <div class="phone-screen" id="phone-screen">
+                <div class="phone-status">
+                  <span class="mono">9:41</span>
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div style="display:flex;align-items:center;gap:4px;" aria-hidden="true">
+                    <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+                      <rect x="0.5" y="6" width="2" height="3.5" rx="0.6" fill="currentColor" opacity="0.8"/>
+                      <rect x="3.5" y="4" width="2" height="5.5" rx="0.6" fill="currentColor" opacity="0.85"/>
+                      <rect x="6.5" y="2" width="2" height="7.5" rx="0.6" fill="currentColor" opacity="0.9"/>
+                      <rect x="9.5" y="0.5" width="2" height="9" rx="0.6" fill="currentColor"/>
+                    </svg>
+                    <svg width="16" height="9" viewBox="0 0 16 9" fill="none">
+                      <rect x="0.75" y="0.75" width="12.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+                      <rect x="2.2" y="2.2" width="9.2" height="4.6" rx="1" fill="#3B82F6"/>
+                      <rect x="14" y="3" width="1.5" height="3" rx="0.6" fill="currentColor" opacity="0.6"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="phone-body" id="phone-body"></div>
+                <div class="phone-dock" id="phone-dock">
+                  <div class="dock-tab active" data-tab="home">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L10 3.5L17 9.5V16.5H12.5V12H7.5V16.5H3V9.5Z"/></svg>
+                    <span>Home</span>
+                  </div>
+                  <div class="dock-tab" data-tab="activity">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
+                    <span>Activity</span>
+                  </div>
+                  <div class="dock-tab" data-tab="profile">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M4.2 16.8C5.2 13.8 7.3 12.5 10 12.5C12.7 12.5 14.8 13.8 15.8 16.8"/></svg>
+                    <span>Profile</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Hero Hexagonal G Core Plate (797, 381, 466x466) -->
+      <div class="layer-pos" id="pos-plate">
+        <div class="layer-px" data-depth="14">
+          <div class="layer-anim" id="anim-plate" role="button" tabindex="0" aria-label="GRID Hexagonal Core Plate — click to pulse">
+            <svg class="hex-plate-svg" viewBox="0 0 466 466" width="466" height="466" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Inner dot-grid pattern -->
+                <pattern id="plateDots" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" style="fill:var(--plate-dot);" fill-opacity="0.08" />
+                </pattern>
+                <!-- Ambient cobalt core glow -->
+                <radialGradient id="plateCobaltGlow" cx="50%" cy="46%" r="54%">
+                  <stop offset="0%" stop-color="#2563EB" stop-opacity="0.30" />
+                  <stop offset="55%" stop-color="#2563EB" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+                </radialGradient>
+                <!-- Metallic top bevel highlight -->
+                <linearGradient id="plateRim" x1="40" y1="20" x2="420" y2="446" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.48" />
+                  <stop offset="32%" style="stop-color:var(--plate-rim-mid);" stop-opacity="1" />
+                  <stop offset="100%" style="stop-color:var(--plate-rim-end);" stop-opacity="1" />
+                </linearGradient>
+                <!-- Diagonal #60A5FA light sheen gradient -->
+                <linearGradient id="plateSheenGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#60A5FA" stop-opacity="0" />
+                  <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.55" />
+                  <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+                </linearGradient>
+                <!-- Chamfered octagonal/hexagonal precision plate silhouette -->
+                <clipPath id="plateClip">
+                  <path d="M150 18 L316 18 L448 150 L448 316 L316 448 L150 448 L18 316 L18 150 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Outer chamfered bezel shadow lip -->
+              <path d="M150 22 L316 22 L448 154 L448 320 L316 452 L150 452 L18 320 L18 154 Z" style="fill:var(--plate-lip);transition:fill 0.25s ease;" />
+
+              <!-- Main chamfered plate -->
+              <g clip-path="url(#plateClip)">
+                <rect x="0" y="0" width="466" height="466" style="fill:var(--plate-bg);transition:fill 0.25s ease;" />
+                <rect x="0" y="0" width="466" height="466" fill="url(#plateDots)" />
+                <rect x="0" y="0" width="466" height="466" fill="url(#plateCobaltGlow)" />
+
+                <!-- Technical machined inner chamfer ring -->
+                <path d="M160 36 L306 36 L430 160 L430 306 L306 430 L160 430 L36 306 L36 160 Z" style="stroke:var(--plate-inner-ring);transition:stroke 0.25s ease;" stroke-width="1.2" stroke-dasharray="10 6" opacity="0.85" />
+                <circle cx="233" cy="233" r="168" stroke="#2563EB" stroke-opacity="0.18" stroke-width="1" />
+
+                <!-- Corner precision micro-notches -->
+                <g stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M156 26 L166 26" />
+                  <path d="M300 26 L310 26" />
+                  <path d="M440 156 L440 166" />
+                  <path d="M440 300 L440 310" />
+                  <path d="M26 156 L26 166" />
+                  <path d="M26 300 L26 310" />
+                </g>
+
+                <!-- Centered 220px Hexagonal G SVG (120x160 scaled 1.375 -> 165x220 at x=150.5, y=123) -->
+                <g transform="translate(150.5, 123) scale(1.375)">
+                  <!-- Solid monogram fill (revealed after wireframe draw) -->
+                  <path id="hex-g-fill" style="fill:var(--plate-g-fill);transition:fill 0.25s ease;" fill-rule="evenodd" opacity="0"
+                    d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+                  <!-- Cobalt wireframe stroke (#3B82F6 / #2563EB, stroke-width 2.5) -->
+                  <path id="hex-g-wire" fill="none" style="stroke:var(--plate-g-wire);" stroke-width="2.5" stroke-linejoin="round"
+                    d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+                </g>
+
+                <!-- Periodic diagonal #60A5FA light sheen -->
+                <rect class="plate-sheen-bar" id="plate-sheen-auto" x="150" y="-40" width="130" height="546" fill="url(#plateSheenGrad)" />
+                <!-- One-shot flip sheen -->
+                <rect id="plate-sheen-flip" x="-260" y="-40" width="140" height="546" fill="url(#plateSheenGrad)" opacity="0" transform="skewX(-22)" />
+              </g>
+
+              <!-- Crisp 1.5px chamfered plate border -->
+              <path d="M150 18 L316 18 L448 150 L448 316 L316 448 L150 448 L18 316 L18 150 Z" stroke="url(#plateRim)" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Precision Seal (1044, 315, 105x104) -->
+      <div class="layer-pos" id="pos-seal">
+        <div class="layer-px" data-depth="22">
+          <div class="layer-float" id="float-seal">
+            <div class="layer-anim" id="anim-seal">
+              <div class="seal-wrap">
+                <svg class="seal-svg" viewBox="-52 -52 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Chamfered 12-notch technical badge -->
+                  <path class="seal-shape" id="seal-path" />
+                  <circle cx="0" cy="0" r="39" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 3" />
+                </svg>
+                <div class="seal-text" id="seal-text">HUMAN<br />ONLY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== UI LAYER ==================== -->
+
+    <!-- Logo -->
+    <a class="ui-logo" href="https://grid-umber-five.vercel.app" target="_blank" rel="noopener" aria-label="GRID — Open live application">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" fill="none" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+      </svg>
+      <span class="ui-logo-word">GRID</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="ui-nav" aria-label="Primary navigation">
+      <button class="nav-link active" id="nav-features" type="button" data-action="pillar" data-index="0">Features</button>
+      <button class="nav-link" id="nav-discipline" type="button" data-action="pillar" data-index="2">Discipline</button>
+      <button class="nav-link" id="nav-privacy" type="button" data-action="modal" data-modal="privacy">Privacy</button>
+      <button class="nav-link" id="nav-install" type="button" data-action="modal" data-modal="install">Install</button>
+    </nav>
+
+    <!-- Top-right Dedicated Theme Toggle + Open App / Live Streak Pill -->
+    <div class="ui-top-right">
+      <button class="theme-toggle-pill" id="theme-toggle" type="button" aria-label="Switch to Light Mode" aria-pressed="false" title="Toggle Dark / Light Mode (T)">
+        <span class="theme-icon-moon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.2 12.1A6.5 6.5 0 0 1 7.9 3.8a6.8 6.8 0 1 0 8.3 8.3Z" />
+          </svg>
+        </span>
+        <span class="theme-icon-sun" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="3.6" />
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" />
+          </svg>
+        </span>
+        <span class="theme-toggle-label" id="theme-toggle-label">DARK</span>
+      </button>
+
+      <div class="ui-app-pill-wrap">
+        <div class="ui-app-pill" id="app-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <a class="app-pill-link" href="https://grid-umber-five.vercel.app" target="_blank" rel="noopener" aria-label="Open GRID App">
+            <span class="app-pill-text">Open App</span>
+            <span class="app-pill-icon-mobile" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 13L13 7M13 7H8M13 7V12" />
+                <rect x="3" y="3" width="14" height="14" rx="4" />
+              </svg>
+            </span>
+          </a>
+          <button class="streak-chip" id="streak-chip" type="button" aria-label="Toggle UI sound effects. Current streak 14 days." title="Click to toggle UI sound">
+            <span class="odo-viewport">
+              <span class="odo-val" id="odo-val">14</span>
+            </span>
+          </button>
+        </div>
+        <div class="sound-tooltip mono" id="sound-tooltip" role="status" aria-live="polite">Sound ON</div>
+      </div>
+    </div>
+
+    <!-- Label Row -->
+    <div class="ui-label-row">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" fill="none" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M60 8 L105.5 34.27 V48.34 L83.11 61.26 L105.5 74.19 V125.83 L60 152 L14.5 125.83 V34.27 Z M60 34.36 L82.47 47.35 V60.31 L78.98 62.31 L60 51.35 L51.82 56.08 V104.07 L68.18 113.51 V95.34 L60 90.61 V73.74 L82.47 86.76 V138.53 L37.53 112.59 V47.35 Z" />
+      </svg>
+      <span>INVITE-ONLY · HUMAN-ONLY · NO ALGORITHMS</span>
+      <span class="label-rule" aria-hidden="true"></span>
+      <span id="pillar-counter">01 / 05</span>
+    </div>
+
+    <!-- Description & Sub-actions -->
+    <div class="ui-desc-block">
+      <p id="pillar-desc"></p>
+      <div class="ui-sub-actions">
+        <button class="link-invite" id="btn-open-waitlist" type="button">Request an invite +</button>
+        <a class="link-signin" href="https://grid-umber-five.vercel.app/login" target="_blank" rel="noopener">Sign in →</a>
+      </div>
+    </div>
+
+    <!-- Invite Controls -->
+    <form class="ui-controls" id="invite-form" novalidate>
+      <div class="invite-input-wrap">
+        <input class="invite-input" id="invite-input" type="text" placeholder="INVITE CODE..." autocomplete="off" spellcheck="false" aria-label="Enter invite code" />
+        <button type="button" class="invite-error-hint" id="invite-error-hint">No code? Request an invite →</button>
+      </div>
+      <button class="cta-btn" id="btn-enter-club" type="submit">
+        <span class="cta-label-wide">Enter Club</span>
+        <span class="cta-label-mobile">Enter</span>
+        <span class="cta-sep" aria-hidden="true"></span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </form>
+
+    <!-- Up / Down Arrows -->
+    <button class="ui-arrow" id="btn-prev" type="button" aria-label="Previous feature">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 10L8 5.5L12.5 10" />
+      </svg>
+    </button>
+
+    <!-- Right-Edge Five-Pillar Selector -->
+    <div class="ui-selector" id="pillar-selector" role="tablist" aria-label="Product pillars"></div>
+
+    <button class="ui-arrow" id="btn-next" type="button" aria-label="Next feature">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 6L8 10.5L12.5 6" />
+      </svg>
+    </button>
+  </main>
+
+  <!-- ==================== IN-STAGE MODALS ==================== -->
+
+  <!-- 1. Request an Invite Modal -->
+  <div class="modal-backdrop" id="modal-waitlist" role="dialog" aria-modal="true" aria-labelledby="modal-waitlist-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker mono">INVITE-ONLY CLUB</div>
+          <h2 class="modal-title" id="modal-waitlist-title">Request a Club Pass</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close request an invite dialog">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2L12 12M12 2L2 12"/></svg>
+        </button>
+      </div>
+      <div id="waitlist-form-view">
+        <form id="waitlist-form">
+          <div class="modal-field">
+            <label class="modal-label" for="wl-email">Email address</label>
+            <input class="modal-input" id="wl-email" type="email" required placeholder="you@domain.com" />
+          </div>
+          <div class="modal-field">
+            <label class="modal-label" for="wl-heard">How did you hear about Grid?</label>
+            <input class="modal-input" id="wl-heard" type="text" required placeholder="Friend invite, running club, X..." />
+          </div>
+          <div class="turnstile-box" id="wl-turnstile" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="turnstile-left">
+              <div class="turnstile-check" id="wl-ts-check"></div>
+              <span id="wl-ts-label">Verify you are human</span>
+            </div>
+            <div class="turnstile-brand mono">Cloudflare<br/>Turnstile</div>
+          </div>
+          <button class="modal-submit" type="submit">Join Club Waitlist</button>
+        </form>
+      </div>
+      <div id="waitlist-confirm-view" class="confirm-state" style="display:none;">
+        <div class="confirm-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 style="margin:0;font-size:20px;font-weight:800;">You're on the list</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-muted);max-width:340px;">
+          Human verification confirmed. We release single-use Club Passes in small weekly cohorts so every circle stays tight.
+        </p>
+        <button class="modal-submit" type="button" data-close-modal style="margin-top:8px;">Return to GRID</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Install Anywhere Modal -->
+  <div class="modal-backdrop" id="modal-install" role="dialog" aria-modal="true" aria-labelledby="modal-install-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker mono">ZERO APP-STORE FRICTION</div>
+          <h2 class="modal-title" id="modal-install-title">Install GRID Anywhere</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close install dialog">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2L12 12M12 2L2 12"/></svg>
+        </button>
+      </div>
+      <div class="install-cards">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Android APK</span>
+            <span class="info-pill mono">NATIVE</span>
+          </div>
+          <div class="step-list">
+            <div><b>01</b> Download the signed GRID APK directly from grid-umber-five.vercel.app</div>
+            <div><b>02</b> Allow install from this source &amp; sign in with your Club Pass</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Android Chrome PWA</span>
+            <span class="info-pill mono">2 STEPS</span>
+          </div>
+          <div class="step-list">
+            <div><b>01</b> Open <span class="mono" style="color:var(--ink);">grid-umber-five.vercel.app</span> in Chrome</div>
+            <div><b>02</b> Tap Menu (⋮) → <strong>Add to Home Screen</strong></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">iPhone Safari</span>
+            <span class="info-pill mono">IOS PWA</span>
+          </div>
+          <div class="step-list">
+            <div><b>01</b> Open GRID in Safari and tap the <strong>Share</strong> icon</div>
+            <div><b>02</b> Select <strong>Add to Home Screen</strong> for full-screen launch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Privacy & Human-Only Modal -->
+  <div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker mono">PRIVACY &amp; ANTI-AGENT GUARDRAILS</div>
+          <h2 class="modal-title" id="modal-privacy-title">Built strictly for humans</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close privacy dialog">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2L12 12M12 2L2 12"/></svg>
+        </button>
+      </div>
+      <div class="privacy-cards">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Invite-Only Graph &amp; Private Logs</span>
+            <span class="info-pill mono">PRIVATE</span>
+          </div>
+          <div class="step-list">
+            <div>Zero public profiles, zero algorithmic feeds, zero ads. Your daily habit logs are private by default—only your verified close circle sees what you share.</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Full Control &amp; Portability</span>
+            <span class="info-pill mono">OWNERSHIP</span>
+          </div>
+          <div class="step-list">
+            <div>Instant one-tap blocking, complete <strong>JSON data export</strong> anytime, and permanent one-click account deletion with zero retention tricks.</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Anti-Agent Defense</span>
+            <span class="info-pill mono">HUMAN-ONLY</span>
+          </div>
+          <div class="step-list">
+            <div>Protected by strict <strong>same-origin enforcement</strong>, adaptive <strong>rate limiting</strong>, and <strong>Cloudflare Turnstile</strong> verification to keep bots and scrapers out permanently.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ==================== CONSTANTS & SPEC DATA ==================== */
+      const MOUTH = { x: 800, y: 500 };
+
+      const TILE_RECTS = [
+        { x: 778.7, y: 434,   w: 84.3, h: 89.3 },
+        { x: 581,   y: 578,   w: 88,   h: 70   },
+        { x: 697,   y: 458.7, w: 87.7, h: 120  },
+        { x: 521.7, y: 492,   w: 84,   h: 90.7 },
+        { x: 601.3, y: 356.7, w: 87,   h: 87   },
+        { x: 476.3, y: 370,   w: 86.3, h: 74.3 },
+        { x: 519,   y: 252.7, w: 83.7, h: 69.7 },
+        { x: 337.3, y: 394.3, w: 85.3, h: 69   },
+        { x: 353,   y: 317.7, w: 68,   h: 70.3 },
+        { x: 180,   y: 251,   w: 84,   h: 65   }
+      ];
+
+      const NODE_RECTS = [
+        { x: 598,   y: 184.7, w: 30.7, h: 28.3 },
+        { x: 845.3, y: 307.3, w: 41.3, h: 24.3 },
+        { x: 267,   y: 432,   w: 18,   h: 15.7 },
+        { x: 289,   y: 438.7, w: 29,   h: 31   },
+        { x: 432,   y: 505.7, w: 34.3, h: 30.3 }
+      ];
+
+      const PILLARS = [
+        {
+          id: 0,
+          name: 'Close Circle',
+          lines: ['CLOSE', 'CIRCLE'],
+          c2Dark: '#090B0F',
+          bgDark: 'radial-gradient(120% 120% at 8% 0%, rgba(37,99,235,.22) 0%, rgba(9,11,15,0) 78%), radial-gradient(120% 120% at 8% 0%, #12151C 0%, #090B0F 78%)',
+          c2Light: '#F5F7FA',
+          bgLight: 'radial-gradient(120% 120% at 8% 0%, rgba(37,99,235,.12) 0%, rgba(245,247,250,0) 76%), radial-gradient(120% 120% at 8% 0%, #FFFFFF 0%, #F5F7FA 78%)',
+          seal: ['HUMAN', 'ONLY'],
+          desc: 'Show up daily with the people who matter. Swipeable friend deck, live streaks in under 2 seconds, zero algorithms or ads.',
+          showNodes: true,
+          activeTab: 'home',
+          navActive: 'features'
+        },
+        {
+          id: 1,
+          name: 'Daily Lock',
+          lines: ['DAILY', 'LOCK'],
+          c2Dark: '#090B0F',
+          bgDark: 'radial-gradient(120% 120% at 8% 0%, rgba(59,130,246,.26) 0%, rgba(9,11,15,0) 78%), radial-gradient(120% 120% at 8% 0%, #0B0D11 0%, #090B0F 78%)',
+          c2Light: '#F5F7FA',
+          bgLight: 'radial-gradient(120% 120% at 8% 0%, rgba(59,130,246,.15) 0%, rgba(245,247,250,0) 76%), radial-gradient(120% 120% at 8% 0%, #FFFFFF 0%, #F5F7FA 78%)',
+          seal: ['CORE', '+25XP'],
+          desc: "Five science-backed templates plus custom habits. Hit 100% Core to light today's Cobalt tile and roll your live streak.",
+          showNodes: true,
+          activeTab: 'activity',
+          navActive: 'features'
+        },
+        {
+          id: 2,
+          name: 'Honest Streaks',
+          lines: ['HONEST', 'STREAKS'],
+          c2Dark: '#090B0F',
+          bgDark: 'radial-gradient(120% 120% at 8% 0%, rgba(37,99,235,.18) 0%, rgba(9,11,15,0) 78%), radial-gradient(120% 120% at 8% 0%, #12151C 0%, #090B0F 78%)',
+          c2Light: '#F5F7FA',
+          bgLight: 'radial-gradient(120% 120% at 8% 0%, #FFFFFF 0%, #F5F7FA 78%)',
+          seal: ['T+1', 'LOCK'],
+          desc: 'Daily rules lock at midnight local time. Log until 2 AM with grace, or recover within 24 hours with a permanent shield badge.',
+          showNodes: false,
+          activeTab: 'activity',
+          navActive: 'discipline'
+        },
+        {
+          id: 3,
+          name: 'Grid Fill',
+          lines: ['GRID', 'FILL'],
+          c2Dark: '#0B0D11',
+          bgDark: 'radial-gradient(120% 120% at 8% 0%, rgba(96,165,250,.20) 0%, rgba(11,13,17,0) 78%), radial-gradient(120% 120% at 8% 0%, #12151C 0%, #0B0D11 78%)',
+          c2Light: '#F5F7FA',
+          bgLight: 'radial-gradient(120% 120% at 8% 0%, rgba(96,165,250,.18) 0%, rgba(245,247,250,0) 76%), radial-gradient(120% 120% at 8% 0%, #FFFFFF 0%, #F5F7FA 78%)',
+          seal: ['28-DAY', 'GRID'],
+          desc: 'Private logs, visible discipline. Track 30-day consistency, Total XP, 4-week output bars, and your 28-day matrix.',
+          showNodes: false,
+          activeTab: 'profile',
+          navActive: 'features'
+        },
+        {
+          id: 4,
+          name: 'Club Access',
+          lines: ['CLUB', 'ACCESS'],
+          c2Dark: '#090B0F',
+          bgDark: 'radial-gradient(120% 120% at 8% 0%, #222834 0%, #090B0F 78%)',
+          c2Light: '#F5F7FA',
+          bgLight: 'radial-gradient(120% 120% at 8% 0%, rgba(11,13,17,.06) 0%, rgba(245,247,250,0) 76%), radial-gradient(120% 120% at 8% 0%, #FFFFFF 0%, #F5F7FA 78%)',
+          seal: ['50', 'PASSES'],
+          desc: 'Invite-only and free forever. Share 50 single-use Club Passes, make mutual Friend Introductions, and install as PWA or APK.',
+          showNodes: false,
+          activeTab: 'profile',
+          navActive: 'features'
+        }
+      ];
+
+      function getPillarPalette(pillar, mode) {
+        return mode === 'light'
+          ? { bg: pillar.bgLight, c2: pillar.c2Light }
+          : { bg: pillar.bgDark, c2: pillar.c2Dark };
+      }
+
+      /* ==================== STATE ==================== */
+      let activeIndex = 0;
+      let isTransitioning = false;
+      let soundEnabled = true;
+      let streakCount = 14;
+      let celebrationFired = false;
+      let audioCtx = null;
+      let themeMode = 'dark';
+      try {
+        const savedTheme = localStorage.getItem('grid-hex-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') themeMode = savedTheme;
+      } catch (_) {}
+
+      // Layout metrics
+      const layout = {
+        W: window.innerWidth,
+        H: window.innerHeight,
+        isMobile: false,
+        scale: 1,
+        Ws: 1344,
+        Hs: 752,
+        stageX: 0,
+        stageY: 0,
+        artS: 1,
+        artX: 0,
+        artY: 0,
+        sb: 0
+      };
+
+      // Reduced motion state
+      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = mqReduced.matches;
+      const syncReducedClass = () => {
+        reducedMotion = mqReduced.matches;
+        document.documentElement.classList.toggle('reduced-motion', reducedMotion);
+      };
+      syncReducedClass();
+      if (mqReduced.addEventListener) mqReduced.addEventListener('change', syncReducedClass);
+
+      // Pillar 02 interactive habits state (synced between phone & telemetry)
+      const habitsState = [
+        { id: 'strength', name: 'Strength Training', sub: 'AUTO REST', core: true, done: true },
+        { id: 'steps',    name: 'Daily Steps',       sub: '10,000',    core: true, done: true },
+        { id: 'sunlight', name: 'Sunlight Exposure', sub: '15m',       core: true, done: true },
+        { id: 'water',    name: 'Water Intake',      sub: '2.5L',      core: true, done: true },
+        { id: 'meditate', name: 'Meditation',        sub: '12m',       core: true, done: false },
+        { id: 'read',     name: 'Read 20 pages',     sub: '+5 XP',     core: false, done: false }
+      ];
+
+      /* ==================== DOM REFS ==================== */
+      const htmlEl = document.documentElement;
+      const stageEl = document.getElementById('stage');
+      const artEl = document.getElementById('art');
+      const bgBase = document.getElementById('bg-base');
+      const bgFlood = document.getElementById('bg-flood');
+      const fxLayer = document.getElementById('fx-layer');
+      const sbProbe = document.getElementById('sb-probe');
+
+      const posHeadline = document.getElementById('pos-headline');
+      const headlineEl = document.getElementById('headline');
+      const animTelemetry = document.getElementById('anim-telemetry');
+      const animWave = document.getElementById('anim-wave');
+      const animPlate = document.getElementById('anim-plate');
+      const animSeal = document.getElementById('anim-seal');
+      const sealTextEl = document.getElementById('seal-text');
+      const phoneScreenEl = document.getElementById('phone-screen');
+      const phoneBodyEl = document.getElementById('phone-body');
+      const phoneDockTabs = Array.from(document.querySelectorAll('#phone-dock .dock-tab'));
+      const hexGWire = document.getElementById('hex-g-wire');
+      const hexGFill = document.getElementById('hex-g-fill');
+      const plateSheenFlip = document.getElementById('plate-sheen-flip');
+
+      const descEl = document.getElementById('pillar-desc');
+      const counterEl = document.getElementById('pillar-counter');
+      const selectorEl = document.getElementById('pillar-selector');
+      const streakChipEl = document.getElementById('streak-chip');
+      const odoValEl = document.getElementById('odo-val');
+      const appPillEl = document.getElementById('app-pill');
+      const soundTooltipEl = document.getElementById('sound-tooltip');
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+      const inviteForm = document.getElementById('invite-form');
+      const inviteInput = document.getElementById('invite-input');
+      const inviteErrorHint = document.getElementById('invite-error-hint');
+
+      /* ==================== SVG HELPERS ==================== */
+      function buildSealNotchPath() {
+        // 12-notch chamfered technical badge in viewBox -52 -52 104 104
+        const notches = 12;
+        const rOuter = 49.5;
+        const rInner = 43.2;
+        const pts = [];
+        for (let i = 0; i < notches; i++) {
+          const base = (i / notches) * Math.PI * 2;
+          const step = (Math.PI * 2) / notches;
+          const a1 = base - step * 0.24;
+          const a2 = base + step * 0.24;
+          const a3 = base + step * 0.36;
+          const a4 = base + step * 0.64;
+          pts.push([Math.cos(a1) * rOuter, Math.sin(a1) * rOuter]);
+          pts.push([Math.cos(a2) * rOuter, Math.sin(a2) * rOuter]);
+          pts.push([Math.cos(a3) * rInner, Math.sin(a3) * rInner]);
+          pts.push([Math.cos(a4) * rInner, Math.sin(a4) * rInner]);
+        }
+        return 'M' + pts.map(p => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' L') + ' Z';
+      }
+      document.getElementById('seal-path').setAttribute('d', buildSealNotchPath());
+
+      const SHIELD_SVG = (size = 11, color = '#FFFFFF') =>
+        `<svg width="${size}" height="${size}" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L13.5 3.8V7.8C13.5 11.1 11.1 13.7 8 14.8C4.9 13.7 2.5 11.1 2.5 7.8V3.8L8 1.5Z" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+
+      const CHECK_SVG = `<svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5"/></svg>`;
+
+      /* ==================== WEB AUDIO SYNTH CHIME ==================== */
+      function playChime(type = 'complete') {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!audioCtx) audioCtx = new AudioCtor();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+
+          const notes = type === 'complete'
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : type === 'pop'
+              ? [620, 880]
+              : [440, 554.37];
+
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.055);
+            gain.gain.exponentialRampToValueAtTime(type === 'complete' ? 0.055 : 0.032, now + idx * 0.055 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + (type === 'complete' ? 0.36 : 0.16));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.055);
+            osc.stop(now + idx * 0.055 + 0.4);
+          });
+        } catch (_) {}
+      }
+
+      /* ==================== BUILD STATIC CONTAINERS FOR NODES & TILES ==================== */
+      const nodesContainer = document.getElementById('nodes-container');
+      const nodeAnimEls = [];
+      const floatItems = [];
+
+      const NODE_SVGS = [
+        `<svg viewBox="0 0 32 30" width="100%" height="100%" fill="none"><path d="M16 2V28M3 15H29" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="15" r="4" fill="currentColor"/></svg>`,
+        `<svg viewBox="0 0 42 25" width="100%" height="100%" fill="none"><path d="M21 2L39 12.5L21 23L3 12.5Z" stroke="#60A5FA" stroke-width="1.8"/><circle cx="21" cy="12.5" r="3" fill="#3B82F6"/></svg>`,
+        `<svg viewBox="0 0 18 16" width="100%" height="100%" fill="none"><path d="M9 1L16 8L9 15L2 8Z" fill="currentColor"/></svg>`,
+        `<svg viewBox="0 0 30 32" width="100%" height="100%" fill="none"><circle cx="15" cy="16" r="10" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M15 9V23M8 16H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+        `<svg viewBox="0 0 35 31" width="100%" height="100%" fill="none"><path d="M17.5 2L32 15.5L17.5 29L3 15.5Z" stroke="#3B82F6" stroke-width="1.8" fill="#2563EB" fill-opacity="0.22"/><circle cx="17.5" cy="15.5" r="2.6" fill="currentColor"/></svg>`
+      ];
+
+      NODE_RECTS.forEach((r, i) => {
+        const pos = document.createElement('div');
+        pos.className = 'layer-pos pos-node';
+        pos.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;`;
+
+        const px = document.createElement('div');
+        px.className = 'layer-px';
+        px.dataset.depth = '12';
+
+        const fl = document.createElement('div');
+        fl.className = 'layer-float';
+
+        const anim = document.createElement('div');
+        anim.className = 'layer-anim';
+        anim.innerHTML = NODE_SVGS[i];
+
+        fl.appendChild(anim);
+        px.appendChild(fl);
+        pos.appendChild(px);
+        nodesContainer.appendChild(pos);
+
+        nodeAnimEls.push(anim);
+        floatItems.push({ el: fl, amp: 7, rot: 12, phase: i * 2.3, speed: 1.1 });
+      });
+
+      const tilesContainer = document.getElementById('tiles-container');
+      const tileAnimEls = [];
+
+      TILE_RECTS.forEach((r, i) => {
+        const pos = document.createElement('div');
+        pos.className = 'layer-pos pos-tile';
+        pos.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;`;
+
+        const px = document.createElement('div');
+        px.className = 'layer-px';
+        px.dataset.depth = String(10 + i * 2.6);
+
+        const fl = document.createElement('div');
+        fl.className = 'layer-float';
+
+        const anim = document.createElement('div');
+        anim.className = 'layer-anim';
+
+        fl.appendChild(anim);
+        px.appendChild(fl);
+        pos.appendChild(px);
+        tilesContainer.appendChild(pos);
+
+        tileAnimEls.push(anim);
+        floatItems.push({
+          el: fl,
+          amp: 5 + (i % 3) * 2.5,
+          rot: 4,
+          phase: i * 1.7,
+          speed: 0.7 + (i % 4) * 0.13
+        });
+      });
+
+      // Add Telemetry, Seal, Wave to floatItems
+      floatItems.push(
+        { el: document.getElementById('float-telemetry'), amp: 7,   rot: 2.5, phase: 1.2, speed: 0.55 },
+        { el: document.getElementById('float-seal'),      amp: 3,   rot: 4.5, phase: 0.4, speed: 0.8  },
+        { el: document.getElementById('float-wave'),      amp: 2.5, rot: 0.4, phase: 2.0, speed: 0.45 }
+      );
+
+      const parallaxEls = Array.from(document.querySelectorAll('.layer-px')).map(el => ({
+        el,
+        depth: parseFloat(el.dataset.depth || '0')
+      }));
+
+      /* ==================== BUILD SELECTOR BADGES ==================== */
+      const SELECTOR_ICONS = [
+        // 01 Deck
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="14" height="14" rx="3"/><path d="M8 20H18C19.1 20 20 19.1 20 18V8"/></svg>`,
+        // 02 Check-Grid
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M14 17L16.2 19.2L20.5 14.5"/></svg>`,
+        // 03 Shield-Lock
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L19 6V11.8C19 16.2 16 19.8 12 21C8 19.8 5 16.2 5 11.8V6L12 3Z"/><path d="M9.5 12L11.2 13.7L14.8 10"/></svg>`,
+        // 04 28-Matrix
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="9.75" y="4.5" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="16" y="4.5" width="4.5" height="4.5" rx="1"/><rect x="3.5" y="10.75" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="9.75" y="10.75" width="4.5" height="4.5" rx="1"/><rect x="16" y="10.75" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="3.5" y="17" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="17" width="4.5" height="4.5" rx="1" fill="currentColor"/><rect x="16" y="17" width="4.5" height="4.5" rx="1" fill="currentColor"/></svg>`,
+        // 05 Club-Key
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="12" r="4"/><path d="M12.5 12H20.5M17.5 12V15.5M20.5 12V14.5"/></svg>`
+      ];
+
+      const selectorBtns = PILLARS.map((p, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sel-btn' + (i === 0 ? ' active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        btn.setAttribute('aria-label', p.name);
+        btn.innerHTML = `<span class="sel-dot" aria-hidden="true"></span><span class="sel-badge">${SELECTOR_ICONS[i]}</span>`;
+        btn.addEventListener('click', () => goToPillar(i));
+        selectorEl.appendChild(btn);
+        return btn;
+      });
+
+      /* ==================== PRE-BUILD CACHED PER-PILLAR DOM FRAGMENTS ==================== */
+
+      // Helper to build micro-tile DOM node
+      function makeTileNode(spec) {
+        const el = document.createElement('div');
+        el.className = 'micro-tile' + (spec.cls ? ' ' + spec.cls : '');
+        el.innerHTML = spec.html;
+        return el;
+      }
+
+      const CACHED_TILES = [
+        // Pillar 01: 4 Live Streak Badge states + reactions + sync/no feed
+        [
+          { cls: 'cobalt', html: `<span class="mt-val mono">14</span><span class="mt-label mono">COMPLETED</span>` },
+          { cls: 'outlined', html: `<span class="mt-val mono" style="color:var(--cobalt-bright)">14</span><span class="mt-label mono">PENDING</span>` },
+          { cls: 'dashed', html: `<div style="display:flex;align-items:center;gap:4px;"><span class="mt-val mono" style="color:var(--cobalt-soft)">14</span>${SHIELD_SVG(13, '#60A5FA')}</div><span class="mt-label mono">RECOVERY</span>` },
+          { cls: 'muted', html: `<span class="mt-val mono">0</span><span class="mt-label mono">IDLE</span>` },
+          { html: `<span class="mt-val emoji mono">🔥 4</span><span class="mt-label mono">REACT</span>` },
+          { html: `<span class="mt-val emoji mono">💪 3</span><span class="mt-label mono">LIFT</span>` },
+          { html: `<span class="mt-val emoji mono">👏 2</span><span class="mt-label mono">PROPS</span>` },
+          { html: `<span class="mt-val emoji mono">⚡ 5</span><span class="mt-label mono">SYNC</span>` },
+          { cls: 'outlined', html: `<span class="mt-val sm mono">&lt; 2s</span><span class="mt-label mono">SYNC</span>` },
+          { html: `<span class="mt-val sm mono">NO FEED</span><span class="mt-label mono">0 ALGO</span>` }
+        ],
+        // Pillar 02
+        [
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">STRENGTH</span><span class="mt-label mono">CORE</span>` },
+          { html: `<span class="mt-val sm mono">10,000</span><span class="mt-label mono">STEPS</span>` },
+          { html: `<span class="mt-val sm mono">SUNLIGHT</span><span class="mt-label mono">15M</span>` },
+          { html: `<span class="mt-val sm mono">WATER</span><span class="mt-label mono">2.5L</span>` },
+          { cls: 'outlined', html: `<span class="mt-val sm mono">MEDITATE</span><span class="mt-label mono">15M</span>` },
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">+10 XP</span><span class="mt-label mono">CORE</span>` },
+          { html: `<span class="mt-val sm mono">+5 XP</span><span class="mt-label mono">BONUS</span>` },
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">+25 XP</span><span class="mt-label mono">PERFECT</span>` },
+          { html: `<span class="mt-val sm mono">3 MAX</span><span class="mt-label mono">CUSTOM</span>` },
+          { cls: 'dashed', html: `<span class="mt-val sm mono">REST</span><span class="mt-label mono">DAY</span>` }
+        ],
+        // Pillar 03 (Light Mode)
+        [
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">T+1</span><span class="mt-label mono">LOCK</span>` },
+          { html: `<span class="mt-val sm mono">00:00</span><span class="mt-label mono">LOCAL</span>` },
+          { cls: 'outlined', html: `<span class="mt-val sm mono">2H</span><span class="mt-label mono">GRACE</span>` },
+          { html: `<span class="mt-val sm mono">02:00</span><span class="mt-label mono">AM CUTOFF</span>` },
+          { cls: 'cobalt', html: `<div style="display:flex;align-items:center;gap:3px;">${SHIELD_SVG(13, '#FFFFFF')}<span class="mt-val sm mono">24H</span></div><span class="mt-label mono">SHIELD</span>` },
+          { html: `<span class="mt-val sm mono">NO</span><span class="mt-label mono">GAMING</span>` },
+          { html: `<span class="mt-val sm mono">OPT-IN</span><span class="mt-label mono">NUDGE</span>` },
+          { html: `<span class="mt-val sm mono">QUIET</span><span class="mt-label mono">HOURS</span>` },
+          { html: `<span class="mt-val sm mono">1×</span><span class="mt-label mono">RESCHED</span>` },
+          { cls: 'outlined', html: `<span class="mt-val sm mono">HONEST</span><span class="mt-label mono">LOG</span>` }
+        ],
+        // Pillar 04
+        [
+          { html: `<div class="mt-swatch done"></div><span class="mt-label mono">DONE</span>` },
+          { html: `<div class="mt-swatch done">${SHIELD_SVG(13, '#FFFFFF')}</div><span class="mt-label mono">SHIELD</span>` },
+          { html: `<div class="mt-swatch partial"></div><span class="mt-label mono">PARTIAL</span>` },
+          { html: `<div class="mt-swatch rest"></div><span class="mt-label mono">REST</span>` },
+          { cls: 'outlined', html: `<div class="mt-swatch today"></div><span class="mt-label mono">TODAY</span>` },
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">24D</span><span class="mt-label mono">PEAK</span>` },
+          { html: `<span class="mt-val sm mono">93%</span><span class="mt-label mono">30D</span>` },
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">1,480</span><span class="mt-label mono">XP</span>` },
+          { html: `<span class="mt-val sm mono">BEST</span><span class="mt-label mono">24D</span>` },
+          { html: `<div style="display:flex;align-items:flex-end;gap:3px;height:18px;"><span style="width:6px;height:10px;background:#3B82F6;border-radius:2px;"></span><span style="width:6px;height:14px;background:#2563EB;border-radius:2px;"></span><span style="width:6px;height:12px;background:#60A5FA;border-radius:2px;"></span><span style="width:6px;height:18px;background:#2563EB;border-radius:2px;"></span></div><span class="mt-label mono">4W BARS</span>` }
+        ],
+        // Pillar 05
+        [
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">50</span><span class="mt-label mono">PASSES</span>` },
+          { html: `<span class="mt-val sm mono">MUTUAL</span><span class="mt-label mono">INTRO</span>` },
+          { cls: 'outlined', html: `<span class="mt-val sm mono">HUMAN</span><span class="mt-label mono">ONLY</span>` },
+          { html: `<span class="mt-val sm mono">NO BOTS</span><span class="mt-label mono">TURNSTILE</span>` },
+          { html: `<span class="mt-val sm mono">NO ADS</span><span class="mt-label mono">FREE</span>` },
+          { html: `<span class="mt-val sm mono">NO REELS</span><span class="mt-label mono">CALM</span>` },
+          { html: `<span class="mt-val sm mono">PRIVATE</span><span class="mt-label mono">LOGS</span>` },
+          { cls: 'outlined', html: `<span class="mt-val sm mono">/u/</span><span class="mt-label mono">HANDLE</span>` },
+          { html: `<span class="mt-val sm mono">JSON</span><span class="mt-label mono">EXPORT</span>` },
+          { cls: 'cobalt', html: `<span class="mt-val sm mono">PWA+APK</span><span class="mt-label mono">INSTALL</span>` }
+        ]
+      ].map(arr => arr.map(makeTileNode));
+
+      /* ==================== PRE-BUILD PHONE SCREENS & TELEMETRY MODULES ==================== */
+      let syncHabitUI = () => {};
+
+      function buildPhoneScreens() {
+        // --- 1. HOME (Close-Friend Deck) ---
+        const s0 = document.createElement('div');
+        s0.style.cssText = 'display:flex;flex-direction:column;gap:8px;height:100%;position:relative;';
+        s0.innerHTML = `
+          <div class="ph-top">
+            <div class="ph-title">
+              <span style="width:7px;height:7px;border-radius:50%;background:#3B82F6;display:inline-block;"></span>
+              CLOSE CIRCLE
+            </div>
+            <span class="ph-tag mono">LIVE DECK</span>
+          </div>
+          <div class="deck-card">
+            <div class="deck-user">
+              <div class="deck-user-info">
+                <div class="deck-avatar">R</div>
+                <div>
+                  <div class="deck-handle">@rohan</div>
+                  <div class="deck-time mono">08:42 · TODAY</div>
+                </div>
+              </div>
+              <div class="deck-streak mono" id="rohan-streak">18</div>
+            </div>
+            <p class="deck-copy">"10k steps + 45m pull session before 9am."</p>
+            <div class="deck-dots" aria-hidden="true">
+              <span class="deck-dot"></span><span class="deck-dot"></span><span class="deck-dot"></span><span class="deck-dot"></span><span class="deck-dot"></span>
+            </div>
+            <div class="deck-reactions">
+              <button type="button" class="react-pill" data-emoji="🔥" data-count="4"><span>🔥</span><span class="rc">4</span></button>
+              <button type="button" class="react-pill" data-emoji="💪" data-count="3"><span>💪</span><span class="rc">3</span></button>
+              <button type="button" class="react-pill" data-emoji="👏" data-count="2"><span>👏</span><span class="rc">2</span></button>
+              <button type="button" class="react-pill" data-emoji="⚡" data-count="5"><span>⚡</span><span class="rc">5</span></button>
+            </div>
+            <div class="deck-meta mono">
+              <span>3 comments · chronological</span>
+              <span style="color:var(--accent-ink);">1 / 18</span>
+            </div>
+            <div class="deck-shadow"></div>
+          </div>
+          <button type="button" class="fab-post" id="phone-fab-post">+ Post</button>
+        `;
+
+        s0.querySelectorAll('.react-pill').forEach(pill => {
+          pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cEl = pill.querySelector('.rc');
+            const next = parseInt(cEl.textContent, 10) + 1;
+            cEl.textContent = String(next);
+            pill.classList.add('reacted');
+            playChime('pop');
+            if (!reducedMotion) {
+              gsap.fromTo(pill, { scale: 1.35 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' });
+            }
+          });
+        });
+
+        s0.querySelector('#phone-fab-post').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openModal('waitlist');
+        });
+
+        // --- 2. ACTIVITY (Commitment Engine) ---
+        const s1 = document.createElement('div');
+        s1.style.cssText = 'display:flex;flex-direction:column;gap:6px;height:100%;';
+        s1.innerHTML = `
+          <div class="ph-top">
+            <div class="ph-title">DAILY LOCK</div>
+            <span class="ph-tag mono" id="ph-xp-badge">+25 XP PERFECT</span>
+          </div>
+          <div class="ph-progress-wrap">
+            <div class="ph-progress-meta mono">
+              <span id="ph-core-count">4 / 5 CORE</span>
+              <span id="ph-core-pct" style="color:var(--accent-ink);">80%</span>
+            </div>
+            <div class="tm-bar-track"><div class="tm-bar-fill" id="ph-core-bar" style="width:80%;"></div></div>
+          </div>
+          <div class="ph-habit-list" id="ph-habit-list"></div>
+        `;
+
+        const phHabitList = s1.querySelector('#ph-habit-list');
+        habitsState.forEach((h) => {
+          const row = document.createElement('div');
+          row.className = 'ph-habit-row' + (h.done ? ' checked' : '') + (!h.core ? ' bonus' : '');
+          row.dataset.habitId = h.id;
+          row.setAttribute('role', 'checkbox');
+          row.setAttribute('aria-checked', h.done ? 'true' : 'false');
+          row.setAttribute('tabindex', '0');
+          row.innerHTML = `
+            <div class="ph-habit-left">
+              <div class="ph-checkbox">${h.done ? CHECK_SVG : ''}</div>
+              <span class="ph-habit-name">${h.name}</span>
+            </div>
+            <span class="ph-habit-sub mono ${!h.core ? 'xp' : ''}">${h.sub}</span>
+          `;
+          const toggle = (e) => {
+            e.stopPropagation();
+            handleHabitToggle(h.id, row);
+          };
+          row.addEventListener('click', toggle);
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); }
+          });
+          phHabitList.appendChild(row);
+        });
+
+        // --- 3. DISCIPLINE RULES (Light Mode) ---
+        const s2 = document.createElement('div');
+        s2.style.cssText = 'display:flex;flex-direction:column;gap:7px;height:100%;';
+        s2.innerHTML = `
+          <div class="ph-top">
+            <div class="ph-title">DISCIPLINE RULES</div>
+            <span class="ph-tag mono">LOCKED</span>
+          </div>
+          <div class="rule-list">
+            <div class="rule-card">
+              <div>
+                <div class="rule-title">T+1 Lock</div>
+                <div class="rule-sub mono">Changes apply 00:00 local</div>
+              </div>
+              <div class="rule-icon">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+              </div>
+            </div>
+            <div class="rule-card">
+              <div>
+                <div class="rule-title">2-Hour Grace</div>
+                <div class="rule-sub mono">Log until 02:00 AM</div>
+              </div>
+              <div class="rule-icon">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.2" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="rule-card">
+              <div>
+                <div class="rule-title">24h Recovery</div>
+                <div class="rule-sub mono">Blue + Shield tile</div>
+              </div>
+              <div class="rule-icon solid">${SHIELD_SVG(14, '#FFFFFF')}</div>
+            </div>
+            <div class="rule-card">
+              <div>
+                <div class="rule-title">Quiet-Hours Nudges</div>
+                <div class="rule-sub mono">22:00–07:00 · Opt-in</div>
+              </div>
+              <div class="rule-icon">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 9.8A5 5 0 0 1 6.2 3.5a5.2 5.2 0 1 0 6.3 6.3Z"/></svg>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // --- 4. 28-DAY GRID FILL (Analytics) ---
+        const s3 = document.createElement('div');
+        s3.style.cssText = 'display:flex;flex-direction:column;gap:7px;height:100%;';
+        const states28 = [
+          'done','done','done','rest','done','done','done',
+          'done','shield','done','done','partial','done','rest',
+          'done','done','done','done','done','shield','done',
+          'done','done','partial','rest','done','done','done'
+        ];
+        const labels28 = { done: 'DONE · +35 XP', shield: 'RECOVERED · SHIELD', partial: 'PARTIAL · 3/5 CORE', rest: 'AUTO REST DAY' };
+        s3.innerHTML = `
+          <div class="ph-top">
+            <div class="ph-title">28-DAY GRID</div>
+            <span class="ph-tag mono" id="matrix-readout">DAY 28 · DONE</span>
+          </div>
+          <div class="matrix-grid" id="matrix-grid"></div>
+          <div class="bars-row" aria-label="4-week output bars">
+            <div class="bar-col"><div class="bar-fill" style="height:76%;"></div><span class="bar-lbl mono">W1</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height:88%;"></div><span class="bar-lbl mono">W2</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height:94%;"></div><span class="bar-lbl mono">W3</span></div>
+            <div class="bar-col"><div class="bar-fill" style="height:100%;"></div><span class="bar-lbl mono">W4</span></div>
+          </div>
+          <div class="stats-strip mono">
+            <div class="stat-box"><strong>93%</strong><span>30D</span></div>
+            <div class="stat-box"><strong>1,480</strong><span>XP</span></div>
+            <div class="stat-box"><strong>24d</strong><span>Best</span></div>
+          </div>
+        `;
+        const mg = s3.querySelector('#matrix-grid');
+        const mRead = s3.querySelector('#matrix-readout');
+        states28.forEach((st, idx) => {
+          const cell = document.createElement('div');
+          cell.className = 'matrix-cell ' + st + (idx === 27 ? ' selected' : '');
+          if (st === 'shield') cell.innerHTML = SHIELD_SVG(11, '#FFFFFF');
+          cell.title = `Day ${idx + 1}: ${labels28[st]}`;
+          cell.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mg.querySelectorAll('.selected').forEach(c => c.classList.remove('selected'));
+            cell.classList.add('selected');
+            mRead.textContent = `D${idx + 1} · ${st.toUpperCase()}`;
+            playChime('pop');
+          });
+          mg.appendChild(cell);
+        });
+
+        // --- 5. PROFILE & CLUB PASSES ---
+        const s4 = document.createElement('div');
+        s4.style.cssText = 'display:flex;flex-direction:column;gap:7px;height:100%;';
+        s4.innerHTML = `
+          <div class="prof-head">
+            <div class="prof-avatar">A</div>
+            <div class="prof-counts mono">
+              <div><strong>42</strong><span>Posts</span></div>
+              <div><strong>18</strong><span>Circle</span></div>
+              <div><strong style="color:var(--accent-ink);">14</strong><span>Streak</span></div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:2px;color:var(--ph-ink);">@abhijit</div>
+            <p class="prof-bio">Daily lifts, 10k steps, 2.5L water. Showing up with close friends—no feeds, no noise.</p>
+          </div>
+          <div class="prof-tabs">
+            <div class="prof-tab active" data-ptab="timeline">Timeline</div>
+            <div class="prof-tab" data-ptab="analytics">Analytics</div>
+          </div>
+          <div class="pass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;color:var(--ph-ink);">
+              <span>Club Passes</span>
+              <span class="mono" style="color:var(--accent-ink);">47 / 50</span>
+            </div>
+            <div class="tm-bar-track"><div class="tm-bar-fill" style="width:94%;"></div></div>
+          </div>
+          <div class="turnstile-badge mono">
+            <span>VERIFIED HUMAN</span>
+            <span>TURNSTILE ✓</span>
+          </div>
+        `;
+        s4.querySelectorAll('.prof-tab').forEach(tab => {
+          tab.addEventListener('click', (e) => {
+            e.stopPropagation();
+            s4.querySelectorAll('.prof-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            playChime('pop');
+          });
+        });
+
+        return [s0, s1, s2, s3, s4];
+      }
+
+      function buildTelemetryModules() {
+        // --- 1. Pillar 01: Circle Pulse ---
+        const t0 = document.createElement('div');
+        t0.className = 'telemetry-card';
+        t0.innerHTML = `
+          <div class="tm-head">
+            <span class="tm-eyebrow mono"><span class="tm-dot"></span>CIRCLE LIVE</span>
+            <span class="tm-badge mono">&lt; 2s SYNC</span>
+          </div>
+          <div class="tm-circle-list">
+            <div class="tm-member" data-cheer>
+              <div class="tm-member-left"><div class="tm-avatar active">R</div><span class="tm-handle">@rohan</span></div>
+              <span class="tm-streak-mini mono">18d</span>
+            </div>
+            <div class="tm-member" data-cheer>
+              <div class="tm-member-left"><div class="tm-avatar active">M</div><span class="tm-handle">@maya</span></div>
+              <span class="tm-streak-mini mono">22d</span>
+            </div>
+            <div class="tm-member" data-cheer>
+              <div class="tm-member-left"><div class="tm-avatar">D</div><span class="tm-handle">@dev</span></div>
+              <span class="tm-streak-mini pending mono">14d</span>
+            </div>
+          </div>
+          <div class="tm-foot mono">
+            <span>18 HUMAN</span>
+            <span style="color:var(--cobalt-bright);" id="tm-cheer-status">TAP TO CHEER</span>
+          </div>
+        `;
+        t0.querySelectorAll('[data-cheer]').forEach(row => {
+          row.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const badge = row.querySelector('.tm-streak-mini');
+            badge.classList.remove('pending');
+            const handle = row.querySelector('.tm-handle').textContent;
+            t0.querySelector('#tm-cheer-status').textContent = `CHEERED ${handle.toUpperCase()}`;
+            playChime('pop');
+            if (!reducedMotion) gsap.fromTo(badge, { scale: 1.35 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' });
+          });
+        });
+
+        // --- 2. Pillar 02: Interactive Core Habit Toggle ---
+        const t1 = document.createElement('div');
+        t1.className = 'telemetry-card';
+        t1.innerHTML = `
+          <div class="tm-head">
+            <span class="tm-eyebrow mono"><span class="tm-dot"></span>CORE LOCK</span>
+            <span class="tm-badge mono" id="tm-p2-pct">80%</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="tm-habit-btn" id="tm-meditate-btn" aria-pressed="false">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <span class="tm-check" id="tm-meditate-check"></span>
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;line-height:1.15;">Meditation</div>
+                  <div class="mono" style="font-size:10px;color:var(--accent-ink);">12m · TAP TO LOCK</div>
+                </div>
+              </div>
+              <span class="mono" style="font-size:10.5px;font-weight:800;color:var(--accent-ink);">+10XP</span>
+            </button>
+            <div class="tm-tile-preview">
+              <div>
+                <div style="font-size:11px;font-weight:800;">Today's Grid Tile</div>
+                <div class="mono" style="font-size:9.5px;color:var(--slate);" id="tm-tile-status">4/5 CORE DONE</div>
+              </div>
+              <div class="tm-today-square" id="tm-today-square">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.45;"><path d="M2.5 7.5L5.5 10.5L11.5 3.5"/></svg>
+              </div>
+            </div>
+            <div class="tm-bar-track"><div class="tm-bar-fill" id="tm-p2-bar" style="width:80%;"></div></div>
+          </div>
+          <div class="tm-foot mono">
+            <span>PERFECT DAY</span>
+            <span style="color:var(--cobalt-bright);">+25 XP BONUS</span>
+          </div>
+        `;
+        t1.querySelector('#tm-meditate-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleHabitToggle('meditate', t1.querySelector('#tm-meditate-btn'));
+        });
+
+        // --- 3. Pillar 03: Honest Lock Telemetry (Light Mode) ---
+        const t2 = document.createElement('div');
+        t2.className = 'telemetry-card';
+        t2.innerHTML = `
+          <div class="tm-head">
+            <span class="tm-eyebrow mono"><span class="tm-dot"></span>GUARDRAILS</span>
+            <span class="tm-badge solid mono">T+1 LOCK</span>
+          </div>
+          <div>
+            <div class="tm-lock-clock mono">00:00</div>
+            <div style="font-size:11px;color:var(--slate);font-weight:600;margin-top:2px;">Next rule lock · Local time</div>
+          </div>
+          <div class="tm-timeline mono">
+            <div class="tm-tl-step active" data-tstep>LOCK<br/>00:00</div>
+            <div class="tm-tl-step" data-tstep>GRACE<br/>02:00</div>
+            <div class="tm-tl-step" data-tstep>SHIELD<br/>24H</div>
+          </div>
+          <div class="tm-foot mono">
+            <span>RECOVERY</span>
+            <span style="color:var(--cobalt);">1 SHIELD READY</span>
+          </div>
+        `;
+        t2.querySelectorAll('[data-tstep]').forEach(step => {
+          step.addEventListener('click', (e) => {
+            e.stopPropagation();
+            t2.querySelectorAll('[data-tstep]').forEach(s => s.classList.remove('active'));
+            step.classList.add('active');
+            playChime('pop');
+          });
+        });
+
+        // --- 4. Pillar 04: 28-Day Analytics Telemetry ---
+        const t3 = document.createElement('div');
+        t3.className = 'telemetry-card';
+        t3.innerHTML = `
+          <div class="tm-head">
+            <span class="tm-eyebrow mono"><span class="tm-dot"></span>30D CONSISTENCY</span>
+            <span class="tm-badge mono">BEST 24D</span>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;">
+            <div class="tm-big-stat mono">93%</div>
+            <div class="mono" style="font-size:12px;font-weight:800;color:var(--accent-ink);">1,480 XP</div>
+          </div>
+          <div class="tm-mini-strip" id="tm-mini-strip">
+            <div class="tm-strip-cell done" title="Mon: Done"></div>
+            <div class="tm-strip-cell done" title="Tue: Done"></div>
+            <div class="tm-strip-cell shield" title="Wed: Shield">${SHIELD_SVG(10, '#FFFFFF')}</div>
+            <div class="tm-strip-cell partial" title="Thu: Partial"></div>
+            <div class="tm-strip-cell rest" title="Fri: Rest"></div>
+            <div class="tm-strip-cell done" title="Sat: Done"></div>
+            <div class="tm-strip-cell done" title="Sun: Done"></div>
+          </div>
+          <div class="tm-foot mono">
+            <span id="tm-strip-lbl">7D ACTIVE STRIP</span>
+            <span style="color:var(--cobalt-bright);">PRIVATE LOG</span>
+          </div>
+        `;
+        t3.querySelectorAll('.tm-strip-cell').forEach(cell => {
+          cell.addEventListener('click', (e) => {
+            e.stopPropagation();
+            t3.querySelector('#tm-strip-lbl').textContent = cell.title.toUpperCase();
+            playChime('pop');
+          });
+        });
+
+        // --- 5. Pillar 05: Club Pass Telemetry ---
+        const passCodes = ['GRID-8K4-M2', 'CLUB-26X-9P', 'CORE-14D-7A', 'DEMO26'];
+        let passIdx = 0;
+        const t4 = document.createElement('div');
+        t4.className = 'telemetry-card';
+        t4.innerHTML = `
+          <div class="tm-head">
+            <span class="tm-eyebrow mono"><span class="tm-dot"></span>CLUB ACCESS</span>
+            <span class="tm-badge solid mono">47 / 50</span>
+          </div>
+          <div class="tm-pass-ticket" id="tm-pass-ticket" title="Click to preview next single-use pass">
+            <span class="mono" style="font-size:9px;color:var(--accent-ink);letter-spacing:0.12em;">SINGLE-USE PASS · TAP</span>
+            <span class="mono" id="tm-pass-code" style="font-size:17px;font-weight:800;color:var(--ink);letter-spacing:0.08em;">GRID-8K4-M2</span>
+          </div>
+          <div class="tm-foot mono">
+            <span>HUMAN-ONLY</span>
+            <span style="color:var(--cobalt-bright);">FREE FOREVER</span>
+          </div>
+        `;
+        t4.querySelector('#tm-pass-ticket').addEventListener('click', (e) => {
+          e.stopPropagation();
+          passIdx = (passIdx + 1) % passCodes.length;
+          const codeEl = t4.querySelector('#tm-pass-code');
+          codeEl.textContent = passCodes[passIdx];
+          playChime('pop');
+          if (!reducedMotion) gsap.fromTo(codeEl, { opacity: 0.2, y: 4 }, { opacity: 1, y: 0, duration: 0.25 });
+        });
+
+        return [t0, t1, t2, t3, t4];
+      }
+
+      const CACHED_PHONES = buildPhoneScreens();
+      const CACHED_TELEMETRY = buildTelemetryModules();
+
+      /* ==================== HABIT COMPLETION CELEBRATION (8.5) ==================== */
+      function fireConfetti(originX, originY) {
+        if (reducedMotion) return;
+        const colors = ['#2563EB', '#60A5FA', '#FFFFFF', '#E3E7EF'];
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('div');
+          const size = 5 + Math.random() * 6;
+          p.style.cssText = `
+            position:fixed;
+            left:${originX}px;
+            top:${originY}px;
+            width:${size}px;
+            height:${size * (Math.random() > 0.4 ? 1 : 0.6)}px;
+            border-radius:${Math.random() > 0.5 ? '2px' : '99px'};
+            background:${colors[i % colors.length]};
+            pointer-events:none;
+            will-change:transform,opacity;
+          `;
+          fxLayer.appendChild(p);
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const dist = 55 + Math.random() * 115;
+          gsap.to(p, {
+            x: Math.cos(angle) * dist,
+            y: Math.sin(angle) * dist - 28 + Math.random() * 45,
+            rotation: (Math.random() - 0.5) * 520,
+            opacity: 0,
+            scale: 0.4,
+            duration: 0.68 + Math.random() * 0.35,
+            ease: 'power3.out',
+            onComplete: () => p.remove()
+          });
+        }
+      }
+
+      function flyMiniTilesToPill(originX, originY, onLand) {
+        const pillRect = appPillEl.getBoundingClientRect();
+        const targetX = pillRect.left + pillRect.width * 0.72;
+        const targetY = pillRect.top + pillRect.height * 0.5;
+
+        if (reducedMotion) {
+          onLand();
+          return;
+        }
+
+        let landed = false;
+        for (let i = 0; i < 3; i++) {
+          const tile = document.createElement('div');
+          tile.style.cssText = `
+            position:fixed;
+            left:${originX - 11}px;
+            top:${originY - 11}px;
+            width:22px;
+            height:22px;
+            border-radius:6px;
+            background:#2563EB;
+            border:1.5px solid #60A5FA;
+            box-shadow:0 0 14px rgba(37,99,235,0.75);
+            pointer-events:none;
+            will-change:transform,opacity;
+          `;
+          fxLayer.appendChild(tile);
+
+          const dx = targetX - originX;
+          const dy = targetY - originY;
+          const delay = i * 0.07;
+
+          gsap.to(tile, {
+            x: dx,
+            duration: 0.8,
+            delay,
+            ease: 'power1.inOut'
+          });
+          gsap.to(tile, {
+            y: dy,
+            duration: 0.8,
+            delay,
+            ease: 'back.in(1.1)'
+          });
+          gsap.to(tile, {
+            rotation: 360,
+            scale: 0.35,
+            duration: 0.8,
+            delay,
+            ease: 'power2.inOut',
+            onComplete: () => {
+              tile.remove();
+              if (!landed) {
+                landed = true;
+                onLand();
+              }
+            }
+          });
+        }
+      }
+
+      function rollOdometerTo(nextNum) {
+        const prevStr = String(streakCount);
+        streakCount = nextNum;
+        streakChipEl.setAttribute('aria-label', `Toggle UI sound effects. Current streak ${streakCount} days.`);
+
+        if (reducedMotion) {
+          odoValEl.textContent = String(nextNum);
+          return;
+        }
+
+        const vp = odoValEl.parentElement;
+        const incoming = document.createElement('span');
+        incoming.className = 'odo-val';
+        incoming.textContent = String(nextNum);
+        incoming.style.cssText = 'position:absolute;left:0;right:0;text-align:center;top:18px;';
+        vp.style.width = Math.max(vp.offsetWidth, 18) + 'px';
+        vp.appendChild(incoming);
+
+        gsap.to(odoValEl, { y: -18, opacity: 0, duration: 0.35, ease: 'power2.inOut' });
+        gsap.to(incoming, {
+          y: -18,
+          duration: 0.38,
+          ease: 'back.out(1.6)',
+          onComplete: () => {
+            odoValEl.textContent = String(nextNum);
+            gsap.set(odoValEl, { y: 0, opacity: 1 });
+            incoming.remove();
+          }
+        });
+
+        gsap.fromTo(appPillEl, { scale: 1.14 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)' });
+      }
+
+      syncHabitUI = function() {
+        const coreHabits = habitsState.filter(h => h.core);
+        const doneCore = coreHabits.filter(h => h.done).length;
+        const pct = Math.round((doneCore / coreHabits.length) * 100);
+        const allCoreDone = doneCore === coreHabits.length;
+
+        // Phone Activity screen
+        const s1 = CACHED_PHONES[1];
+        const phCount = s1.querySelector('#ph-core-count');
+        const phPct = s1.querySelector('#ph-core-pct');
+        const phBar = s1.querySelector('#ph-core-bar');
+        if (phCount) phCount.textContent = `${doneCore} / ${coreHabits.length} CORE`;
+        if (phPct) phPct.textContent = `${pct}%`;
+        if (phBar) phBar.style.width = `${pct}%`;
+
+        habitsState.forEach(h => {
+          const row = s1.querySelector(`[data-habit-id="${h.id}"]`);
+          if (row) {
+            row.classList.toggle('checked', h.done);
+            row.setAttribute('aria-checked', h.done ? 'true' : 'false');
+            row.querySelector('.ph-checkbox').innerHTML = h.done ? CHECK_SVG : '';
+          }
+        });
+
+        // Telemetry Module Pillar 02
+        const t1 = CACHED_TELEMETRY[1];
+        const med = habitsState.find(h => h.id === 'meditate');
+        const tmBtn = t1.querySelector('#tm-meditate-btn');
+        const tmCheck = t1.querySelector('#tm-meditate-check');
+        const tmPct = t1.querySelector('#tm-p2-pct');
+        const tmBar = t1.querySelector('#tm-p2-bar');
+        const tmSquare = t1.querySelector('#tm-today-square');
+        const tmStatus = t1.querySelector('#tm-tile-status');
+
+        if (tmBtn) {
+          tmBtn.classList.toggle('done', med.done);
+          tmBtn.setAttribute('aria-pressed', med.done ? 'true' : 'false');
+        }
+        if (tmCheck) tmCheck.innerHTML = med.done ? CHECK_SVG : '';
+        if (tmPct) {
+          tmPct.textContent = `${pct}%`;
+          tmPct.classList.toggle('solid', allCoreDone);
+        }
+        if (tmBar) tmBar.style.width = `${pct}%`;
+        if (tmSquare) {
+          tmSquare.classList.toggle('lit', allCoreDone);
+          const svg = tmSquare.querySelector('svg');
+          if (svg) svg.style.opacity = allCoreDone ? '1' : '0.35';
+        }
+        if (tmStatus) tmStatus.textContent = allCoreDone ? 'COBALT TILE LIT!' : `${doneCore}/${coreHabits.length} CORE DONE`;
+      };
+
+      function handleHabitToggle(habitId, sourceEl) {
+        const habit = habitsState.find(h => h.id === habitId);
+        if (!habit) return;
+        const wasAllCore = habitsState.filter(h => h.core).every(h => h.done);
+        habit.done = !habit.done;
+        syncHabitUI();
+
+        const nowAllCore = habitsState.filter(h => h.core).every(h => h.done);
+        if (habit.core && nowAllCore && !wasAllCore) {
+          const rect = sourceEl.getBoundingClientRect();
+          const ox = rect.left + rect.width * 0.5;
+          const oy = rect.top + rect.height * 0.5;
+          playChime('complete');
+          fireConfetti(ox, oy);
+          flyMiniTilesToPill(ox, oy, () => {
+            if (!celebrationFired) {
+              celebrationFired = true;
+              rollOdometerTo(streakCount + 1);
+            } else {
+              // Subtle celebratory bounce on re-lock
+              if (!reducedMotion) gsap.fromTo(appPillEl, { scale: 1.12 }, { scale: 1, duration: 0.65, ease: 'elastic.out(1, 0.4)' });
+            }
+          });
+        } else {
+          playChime('pop');
+        }
+      }
+
+      /* ==================== HEADLINE BUILDER & LETTER SQUASH ==================== */
+      function buildHeadline(lines) {
+        headlineEl.innerHTML = '';
+        const chars = [];
+        lines.forEach((lineText) => {
+          const lineDiv = document.createElement('span');
+          lineDiv.className = 'line';
+          for (const ch of lineText) {
+            const span = document.createElement('span');
+            span.className = 'char';
+            span.textContent = ch === ' ' ? '\u00A0' : ch;
+            span.addEventListener('pointerenter', () => {
+              if (reducedMotion || isTransitioning) return;
+              gsap.fromTo(span,
+                { scaleY: 0.78, scaleX: 1.12 },
+                { scaleY: 1, scaleX: 1, duration: 0.9, ease: 'elastic.out(1, 0.35)', overwrite: 'auto' }
+              );
+            });
+            lineDiv.appendChild(span);
+            chars.push(span);
+          }
+          headlineEl.appendChild(lineDiv);
+        });
+        positionHeadline();
+        return chars;
+      }
+
+      /* ==================== RESPONSIVE STAGE & ART LAYOUT (SECTION 4) ==================== */
+      function positionHeadline() {
+        if (!layout.isMobile) {
+          posHeadline.style.left = ((60 - layout.artX) / layout.artS) + 'px';
+          posHeadline.style.top = ((158 - layout.artY) / layout.artS) + 'px';
+          headlineEl.style.fontSize = (154 / layout.artS) + 'px';
+        } else {
+          posHeadline.style.left = ((26 - layout.artX) / layout.artS) + 'px';
+          posHeadline.style.top = ((166 - layout.artY) / layout.artS) + 'px';
+          // Fit font size per pillar at 100px
+          headlineEl.style.fontSize = '100px';
+          const lineEls = headlineEl.querySelectorAll('.line');
+          let maxW = 1;
+          lineEls.forEach((ln, idx) => {
+            const w = ln.offsetWidth + (idx === 1 ? 24 : 0);
+            if (w > maxW) maxW = w;
+          });
+          const stageFont = Math.min(116, (100 * (layout.Ws - 60)) / maxW);
+          headlineEl.style.fontSize = (stageFont / layout.artS) + 'px';
+        }
+      }
+
+      function updateLayout() {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        layout.W = W;
+        layout.H = H;
+
+        const isMobile = (W / H) < 0.8 || W < 560;
+        layout.isMobile = isMobile;
+        htmlEl.classList.toggle('m', isMobile);
+
+        if (!isMobile) {
+          const Wd = Math.max(900, (752 * W) / H);
+          const scale = Math.min(H / 752, W / Wd);
+          const Ws = Math.min(W / scale, 1560);
+          const Hs = H / scale;
+          const stageX = (W - Ws * scale) / 2;
+
+          layout.scale = scale;
+          layout.Ws = Ws;
+          layout.Hs = Hs;
+          layout.stageX = stageX;
+          layout.stageY = 0;
+          layout.sb = 0;
+          htmlEl.style.setProperty('--sb', '0px');
+
+          stageEl.style.width = Ws + 'px';
+          stageEl.style.height = Hs + 'px';
+          stageEl.style.transform = `translate(${stageX}px, 0px) scale(${scale})`;
+          stageEl.classList.toggle('hide-nav', Ws < 1130);
+
+          const artS = Math.min(1, (Ws - 527) / 592);
+          const artX = (Ws - 81) - 1263 * artS;
+          const artY = Hs - 752 * artS;
+          layout.artS = artS;
+          layout.artX = artX;
+          layout.artY = artY;
+          artEl.style.transform = `translate(${artX}px, ${artY}px) scale(${artS})`;
+        } else {
+          const Dw = Math.max(430, (760 * W) / H);
+          const scale = W / Dw;
+          const Hs = H / scale;
+          const rawSb = sbProbe.getBoundingClientRect().height || 0;
+          const sb = rawSb / scale;
+
+          layout.scale = scale;
+          layout.Ws = Dw;
+          layout.Hs = Hs;
+          layout.stageX = 0;
+          layout.stageY = 0;
+          layout.sb = sb;
+          htmlEl.style.setProperty('--sb', sb + 'px');
+
+          stageEl.style.width = Dw + 'px';
+          stageEl.style.height = Hs + 'px';
+          stageEl.style.transform = `scale(${scale})`;
+          stageEl.classList.remove('hide-nav');
+
+          const bottom = Hs - 212 - sb;
+          const artS = Math.max(0.44, Math.min(0.62, (bottom - 395) / 466));
+          const artX = Dw + 6 - 1263 * artS;
+          const artY = bottom - 847 * artS;
+          layout.artS = artS;
+          layout.artX = artX;
+          layout.artY = artY;
+          artEl.style.transform = `translate(${artX}px, ${artY}px) scale(${artS})`;
+        }
+
+        positionHeadline();
+      }
+
+      /* ==================== DEDICATED GLOBAL LIGHT / DARK MODE ==================== */
+      function syncThemeUI() {
+        const isLight = themeMode === 'light';
+        htmlEl.classList.toggle('light', isLight);
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+          themeToggleBtn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+        }
+        if (themeToggleLabel) {
+          themeToggleLabel.textContent = isLight ? 'LIGHT' : 'DARK';
+        }
+      }
+
+      function toggleGlobalTheme(originEl) {
+        if (isTransitioning) return;
+        const nextMode = themeMode === 'dark' ? 'light' : 'dark';
+        themeMode = nextMode;
+        try { localStorage.setItem('grid-hex-theme', themeMode); } catch (_) {}
+
+        const pal = getPillarPalette(PILLARS[activeIndex], themeMode);
+        playChime('pop');
+
+        if (reducedMotion || !originEl) {
+          syncThemeUI();
+          bgBase.style.background = pal.bg;
+          htmlEl.style.background = pal.c2;
+          return;
+        }
+
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        const maxR = Math.max(
+          Math.hypot(cx, cy),
+          Math.hypot(layout.W - cx, cy),
+          Math.hypot(cx, layout.H - cy),
+          Math.hypot(layout.W - cx, layout.H - cy)
+        ) + 40;
+
+        gsap.killTweensOf(bgFlood);
+        bgFlood.style.background = pal.bg;
+        gsap.set(bgFlood, { clipPath: `circle(0px at ${cx}px ${cy}px)` });
+
+        // Flip UI tokens cleanly right as the flood expands out of the toggle pill
+        gsap.delayedCall(0.14, () => {
+          syncThemeUI();
+          pulseWireframe();
+        });
+
+        gsap.to(bgFlood, {
+          clipPath: `circle(${maxR}px at ${cx}px ${cy}px)`,
+          duration: 0.72,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            bgBase.style.background = pal.bg;
+            htmlEl.style.background = pal.c2;
+            gsap.set(bgFlood, { clipPath: `circle(0px at ${cx}px ${cy}px)` });
+          }
+        });
+      }
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => toggleGlobalTheme(themeToggleBtn));
+      }
+
+      /* ==================== APPLY PILLAR CONTENT (ZERO THRASH SWAP) ==================== */
+      function applyPillarContent(index, updateBgDirectly = false) {
+        const p = PILLARS[index];
+        const pal = getPillarPalette(p, themeMode);
+
+        // Apply active global theme
+        syncThemeUI();
+
+        if (updateBgDirectly) {
+          bgBase.style.background = pal.bg;
+          htmlEl.style.background = pal.c2;
+        }
+
+        // Swap pre-built DOM nodes via replaceChildren
+        phoneBodyEl.replaceChildren(CACHED_PHONES[index]);
+        animTelemetry.replaceChildren(CACHED_TELEMETRY[index]);
+        TILE_RECTS.forEach((_, i) => {
+          tileAnimEls[i].replaceChildren(CACHED_TILES[index][i]);
+        });
+
+        // Phone dock active tab
+        phoneDockTabs.forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.tab === p.activeTab);
+        });
+
+        // Ambient nodes visibility
+        nodesContainer.style.display = p.showNodes ? 'block' : 'none';
+
+        // Seal, description, counter
+        sealTextEl.innerHTML = `${p.seal[0]}<br />${p.seal[1]}`;
+        descEl.textContent = p.desc;
+        counterEl.textContent = `0${index + 1} / 05`;
+
+        // Selector state
+        selectorBtns.forEach((btn, i) => {
+          const isAct = i === index;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        // Nav active link
+        document.getElementById('nav-features').classList.toggle('active', p.navActive === 'features');
+        document.getElementById('nav-discipline').classList.toggle('active', p.navActive === 'discipline');
+
+        // Headline letters
+        return buildHeadline(p.lines);
+      }
+
+      /* ==================== WIREFRAME STROKE DRAW SETUP ==================== */
+      let hexWireLen = 1000;
+      function initHexWire() {
+        try {
+          hexWireLen = hexGWire.getTotalLength();
+        } catch (_) {
+          hexWireLen = 1000;
+        }
+        hexGWire.style.strokeDasharray = String(hexWireLen);
+        hexGWire.style.strokeDashoffset = String(hexWireLen);
+      }
+
+      function pulseWireframe() {
+        gsap.killTweensOf(hexGWire);
+        gsap.fromTo(hexGWire,
+          { strokeDashoffset: hexWireLen, opacity: 1 },
+          { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' }
+        );
+      }
+
+      function triggerFlipSheen() {
+        if (reducedMotion) return;
+        gsap.fromTo(plateSheenFlip,
+          { attr: { x: -240 }, opacity: 0.72 },
+          { attr: { x: 520 }, opacity: 0, duration: 0.62, ease: 'power2.inOut' }
+        );
+      }
+
+      /* ==================== ANIMATIONS: 8.1 BURST-IN ==================== */
+      function playBurstIn(chars, isFirstLoad = false, onDone = null) {
+        const p = PILLARS[activeIndex];
+
+        if (reducedMotion) {
+          gsap.set([animPlate, animTelemetry, animSeal, descEl, counterEl], { clearProps: 'all', opacity: 1 });
+          gsap.set(animWave, { clipPath: 'circle(150% at 97% 88%)', scale: 1 });
+          gsap.set(tileAnimEls, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 });
+          gsap.set(nodeAnimEls, { scale: 1, rotation: 0, opacity: 1 });
+          gsap.set(chars, { yPercent: 0, rotation: 0 });
+          gsap.set(hexGWire, { strokeDashoffset: 0 });
+          gsap.set(hexGFill, { opacity: 1 });
+          if (onDone) onDone();
+          return;
+        }
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          onComplete: () => { if (onDone) onDone(); }
+        });
+
+        // Hexagonal G Core Plate
+        const plateFrom = isFirstLoad
+          ? { x: -118, y: -22, rotation: -30 }
+          : { x: -118, y: -22, rotation: 0 };
+        tl.fromTo(animPlate, plateFrom, { x: 0, y: 0, rotation: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0);
+
+        if (isFirstLoad) {
+          tl.fromTo(hexGWire,
+            { strokeDashoffset: hexWireLen },
+            { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' },
+            0.05
+          );
+          tl.to(hexGFill, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.62);
+        }
+
+        // Kinetic Grid-Wave
+        tl.fromTo(animWave,
+          { clipPath: 'circle(0% at 97% 88%)', scale: 0.86 },
+          { clipPath: 'circle(150% at 97% 88%)', scale: 1, duration: 1.05, ease: 'power2.out' },
+          0.08
+        );
+
+        // Ten Micro-Tiles erupting from (800, 500)
+        TILE_RECTS.forEach((r, i) => {
+          const dx = MOUTH.x - (r.x + r.w / 2);
+          const dy = MOUTH.y - (r.y + r.h / 2);
+          tl.fromTo(tileAnimEls[i],
+            { x: dx, y: dy, scale: 0.25, rotation: -140 - i * 24, opacity: 0 },
+            { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.95 + i * 0.03, ease: 'back.out(1.25)' },
+            0.14 + i * 0.045
+          );
+        });
+
+        // Telemetry Module
+        tl.fromTo(animTelemetry,
+          { scale: 0, rotation: -35, x: 120, y: 190, opacity: 0 },
+          { scale: 1, rotation: 0, x: 0, y: 0, opacity: 1, duration: 1.0, ease: 'back.out(1.5)' },
+          0.22
+        );
+
+        // Ambient Nodes (Pillars 01 & 02)
+        if (p.showNodes) {
+          nodeAnimEls.forEach((nEl, i) => {
+            tl.fromTo(nEl,
+              { scale: 0, rotation: -180, opacity: 0 },
+              { scale: 1, rotation: 0, opacity: 1, duration: 0.8, ease: 'back.out(2)' },
+              0.35 + i * 0.06
+            );
+          });
+        }
+
+        // Headline letters
+        tl.fromTo(chars,
+          { yPercent: 115, rotation: 9 },
+          { yPercent: 0, rotation: 0, duration: 0.8, stagger: 0.035, ease: 'power4.out' },
+          0.12
+        );
+
+        // Precision Seal
+        tl.fromTo(animSeal,
+          { scale: 0, rotation: -180, opacity: 0 },
+          { scale: 1, rotation: 0, opacity: 1, duration: 0.8, ease: 'back.out(2.2)' },
+          0.55
+        );
+
+        // Description and counter
+        tl.fromTo([descEl, counterEl],
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out' },
+          0.30
+        );
+      }
+
+      /* ==================== ANIMATIONS: 8.2 PULL-BACK + 8.3 FLOOD & FLIP ==================== */
+      function goToPillar(nextIndex) {
+        const target = ((nextIndex % PILLARS.length) + PILLARS.length) % PILLARS.length;
+        if (target === activeIndex || isTransitioning) return;
+
+        if (reducedMotion) {
+          activeIndex = target;
+          const chars = applyPillarContent(activeIndex, true);
+          playBurstIn(chars, false);
+          return;
+        }
+
+        isTransitioning = true;
+        const nextPillar = PILLARS[target];
+        const currentChars = Array.from(headlineEl.querySelectorAll('.char'));
+
+        // Phase 1: Pull-back (8.2)
+        const pullTl = gsap.timeline({
+          defaults: { ease: 'power3.in' },
+          onComplete: () => runFloodAndFlip(target, nextPillar)
+        });
+
+        // Micro-tiles fly back to (800, 500), farthest first
+        TILE_RECTS.forEach((r, i) => {
+          const dx = MOUTH.x - (r.x + r.w / 2);
+          const dy = MOUTH.y - (r.y + r.h / 2);
+          pullTl.to(tileAnimEls[i], {
+            x: dx,
+            y: dy,
+            scale: 0.25,
+            rotation: 120,
+            opacity: 0,
+            duration: 0.42,
+            ease: 'power2.in'
+          }, (9 - i) * 0.022);
+        });
+
+        // Ambient nodes
+        pullTl.to(nodeAnimEls, { scale: 0, opacity: 0, duration: 0.25 }, 0);
+
+        // Kinetic Grid-Wave retracts
+        pullTl.to(animWave, {
+          clipPath: 'circle(0% at 97% 88%)',
+          scale: 0.9,
+          duration: 0.5,
+          ease: 'power2.in'
+        }, 0.05);
+
+        // Telemetry module
+        pullTl.to(animTelemetry, {
+          scale: 0,
+          rotation: 30,
+          x: 120,
+          y: 190,
+          opacity: 0,
+          duration: 0.42
+        }, 0.02);
+
+        // Headline letters exit upward
+        if (currentChars.length) {
+          pullTl.to(currentChars, {
+            yPercent: -115,
+            rotation: -6,
+            duration: 0.4,
+            stagger: 0.018
+          }, 0);
+        }
+
+        // Seal, description, counter
+        pullTl.to(animSeal, { scale: 0, rotation: 140, opacity: 0, duration: 0.35 }, 0);
+        pullTl.to([descEl, counterEl], { y: -12, opacity: 0, duration: 0.25 }, 0);
+
+        // Hexagonal G Core Plate glides shut over device
+        pullTl.to(animPlate, {
+          x: -118,
+          y: -22,
+          duration: 0.42,
+          ease: 'power3.inOut'
+        }, 0.16);
+      }
+
+      function runFloodAndFlip(targetIndex, nextPillar) {
+        // Compute shut plate center in screen pixels:
+        // Plate box (797, 381, 466x466) -> center (1030, 614), shifted by (-118, -22) -> (912, 592)
+        const cx = layout.stageX + (layout.artX + 912 * layout.artS) * layout.scale;
+        const cy = layout.stageY + (layout.artY + 592 * layout.artS) * layout.scale;
+        const maxR = Math.max(
+          Math.hypot(cx, cy),
+          Math.hypot(layout.W - cx, cy),
+          Math.hypot(cx, layout.H - cy),
+          Math.hypot(layout.W - cx, layout.H - cy)
+        ) + 40;
+
+        // Prepare flood layer using active global Light/Dark mode
+        const nextPal = getPillarPalette(nextPillar, themeMode);
+        gsap.killTweensOf(bgFlood);
+        bgFlood.style.background = nextPal.bg;
+        gsap.set(bgFlood, { clipPath: `circle(0px at ${cx}px ${cy}px)` });
+
+        // Flood expands over .85s
+        gsap.to(bgFlood, {
+          clipPath: `circle(${maxR}px at ${cx}px ${cy}px)`,
+          duration: 0.85,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            bgBase.style.background = nextPal.bg;
+            htmlEl.style.background = nextPal.c2;
+            gsap.set(bgFlood, { clipPath: `circle(0px at ${cx}px ${cy}px)` });
+          }
+        });
+
+        // Simultaneously: Hex plate rotates 0 -> 180 (scale .94) in .28s, swaps at midpoint, finishes 180 -> 360 in .34s
+        let nextChars = [];
+        const flipTl = gsap.timeline({
+          onComplete: () => {
+            gsap.set(animPlate, { rotation: 0 });
+            playBurstIn(nextChars, false, () => {
+              isTransitioning = false;
+            });
+          }
+        });
+
+        flipTl.to(animPlate, {
+          rotation: 180,
+          scale: 0.94,
+          duration: 0.28,
+          ease: 'power2.in',
+          onComplete: () => {
+            activeIndex = targetIndex;
+            nextChars = applyPillarContent(activeIndex, false);
+            // Hide newly built headline letters before burst-in
+            gsap.set(nextChars, { yPercent: 115, rotation: 9 });
+            gsap.set([descEl, counterEl], { opacity: 0, y: 14 });
+            pulseWireframe();
+          }
+        });
+
+        flipTl.to(animPlate, {
+          rotation: 360,
+          scale: 1,
+          duration: 0.34,
+          ease: 'power2.out',
+          onStart: triggerFlipSheen
+        });
+      }
+
+      /* ==================== 8.4 IDLE FLOAT & POINTER PARALLAX (ONE rAF LOOP) ==================== */
+      let targetMx = 0, targetMy = 0;
+      let mx = 0, my = 0;
+      const startTime = performance.now();
+
+      window.addEventListener('pointermove', (e) => {
+        targetMx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+        targetMy = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+      }, { passive: true });
+
+      function tick(now) {
+        const t = (now - startTime) * 0.001;
+        mx += (targetMx - mx) * 0.06;
+        my += (targetMy - my) * 0.06;
+
+        const pxMult = reducedMotion ? 0.3 : 1;
+        for (let i = 0; i < parallaxEls.length; i++) {
+          const item = parallaxEls[i];
+          const tx = -mx * item.depth * 2 * pxMult;
+          const ty = -my * item.depth * 1.4 * pxMult;
+          item.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+        }
+
+        if (!reducedMotion) {
+          for (let i = 0; i < floatItems.length; i++) {
+            const f = floatItems[i];
+            const a = t * f.speed + f.phase;
+            const fx = Math.cos(a * 0.8) * f.amp * 0.5;
+            const fy = Math.sin(a) * f.amp;
+            const fr = Math.sin(a * 0.7) * f.rot;
+            f.el.style.transform = `translate3d(${fx.toFixed(2)}px, ${fy.toFixed(2)}px, 0) rotate(${fr.toFixed(2)}deg)`;
+          }
+        } else {
+          for (let i = 0; i < floatItems.length; i++) {
+            floatItems[i].el.style.transform = '';
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      /* ==================== 8.5 SMALL INTERACTIONS ==================== */
+
+      // Hexagonal G Core Plate click recoil + wireframe glow + micro-tile hop
+      function handlePlateClick() {
+        if (isTransitioning) return;
+        playChime('plate');
+        pulseWireframe();
+        if (reducedMotion) return;
+
+        gsap.fromTo(animPlate,
+          { rotation: -5 },
+          { rotation: 0, duration: 1.0, ease: 'elastic.out(1.2, 0.25)', overwrite: 'auto' }
+        );
+
+        tileAnimEls.forEach((el, i) => {
+          const hopY = -22 - (i % 3) * 10;
+          const hopRot = (i % 2 === 0 ? 1 : -1) * 14;
+          gsap.fromTo(el,
+            { y: hopY, rotation: hopRot },
+            { y: 0, rotation: 0, duration: 1.1, delay: i * 0.02, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' }
+          );
+        });
+      }
+
+      animPlate.addEventListener('click', handlePlateClick);
+      animPlate.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handlePlateClick(); }
+      });
+
+      // Sound toggle on streak chip
+      let tooltipTimer = null;
+      streakChipEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundEnabled = !soundEnabled;
+        streakChipEl.classList.toggle('muted-sound', !soundEnabled);
+        soundTooltipEl.textContent = soundEnabled ? 'Sound ON' : 'Sound OFF';
+        soundTooltipEl.classList.add('show');
+        if (soundEnabled) playChime('pop');
+        clearTimeout(tooltipTimer);
+        tooltipTimer = setTimeout(() => soundTooltipEl.classList.remove('show'), 1600);
+      });
+
+      // Arrows
+      document.getElementById('btn-prev').addEventListener('click', () => goToPillar(activeIndex - 1));
+      document.getElementById('btn-next').addEventListener('click', () => goToPillar(activeIndex + 1));
+
+      // Nav links
+      document.querySelectorAll('.ui-nav .nav-link').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.action === 'pillar') {
+            goToPillar(parseInt(btn.dataset.index, 10));
+          } else if (btn.dataset.action === 'modal') {
+            openModal(btn.dataset.modal);
+          }
+        });
+      });
+
+      // Invite code form
+      let hintTimer = null;
+      inviteInput.addEventListener('input', () => {
+        inviteInput.value = inviteInput.value.toUpperCase();
+        inviteErrorHint.classList.remove('show');
+      });
+
+      inviteErrorHint.addEventListener('click', () => {
+        inviteErrorHint.classList.remove('show');
+        openModal('waitlist');
+      });
+
+      inviteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = inviteInput.value.trim().toUpperCase();
+        if (code) {
+          window.location.href = `https://grid-umber-five.vercel.app/invite/${encodeURIComponent(code)}`;
+        } else {
+          inviteInput.focus();
+          inviteErrorHint.classList.add('show');
+          clearTimeout(hintTimer);
+          hintTimer = setTimeout(() => inviteErrorHint.classList.remove('show'), 4000);
+          if (!reducedMotion) {
+            gsap.fromTo(inviteInput,
+              { x: -8 },
+              { x: 0, duration: 0.45, ease: 'elastic.out(1.6, 0.25)' }
+            );
+          }
+        }
+      });
+
+      document.getElementById('btn-open-waitlist').addEventListener('click', () => openModal('waitlist'));
+
+      /* ==================== MODALS (FOCUS TRAP, ESCAPE, BACKDROP) ==================== */
+      let activeModalEl = null;
+      let previousFocusEl = null;
+
+      function openModal(name) {
+        const el = document.getElementById(`modal-${name}`);
+        if (!el) return;
+        previousFocusEl = document.activeElement;
+        activeModalEl = el;
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+
+        // Focus first focusable element
+        const focusables = getModalFocusables(el);
+        if (focusables.length) setTimeout(() => focusables[0].focus(), 30);
+      }
+
+      function closeModal() {
+        if (!activeModalEl) return;
+        activeModalEl.classList.remove('open');
+        activeModalEl.setAttribute('aria-hidden', 'true');
+        activeModalEl = null;
+        if (previousFocusEl && typeof previousFocusEl.focus === 'function') {
+          previousFocusEl.focus();
+        }
+      }
+
+      function getModalFocusables(modalEl) {
+        return Array.from(modalEl.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null);
+      }
+
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) closeModal();
+        });
+        bd.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', closeModal);
+        });
+      });
+
+      // Waitlist simulated Turnstile & form
+      const wlTurnstile = document.getElementById('wl-turnstile');
+      const wlTsCheck = document.getElementById('wl-ts-check');
+      const wlTsLabel = document.getElementById('wl-ts-label');
+      let turnstileVerified = false;
+
+      function toggleTurnstile() {
+        if (turnstileVerified) return;
+        wlTsLabel.textContent = 'Verifying human...';
+        setTimeout(() => {
+          turnstileVerified = true;
+          wlTurnstile.classList.add('verified');
+          wlTurnstile.setAttribute('aria-checked', 'true');
+          wlTsCheck.innerHTML = CHECK_SVG;
+          wlTsLabel.textContent = 'Human verified';
+          playChime('pop');
+        }, 280);
+      }
+
+      wlTurnstile.addEventListener('click', toggleTurnstile);
+      wlTurnstile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTurnstile(); }
+      });
+
+      document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!turnstileVerified) {
+          toggleTurnstile();
+          return;
+        }
+        playChime('complete');
+        document.getElementById('waitlist-form-view').style.display = 'none';
+        document.getElementById('waitlist-confirm-view').style.display = 'flex';
+      });
+
+      /* ==================== KEYBOARD, WHEEL & TOUCH SWIPE NAVIGATION ==================== */
+      window.addEventListener('keydown', (e) => {
+        if (activeModalEl) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeModal();
+            return;
+          }
+          if (e.key === 'Tab') {
+            const focusables = getModalFocusables(activeModalEl);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+          return;
+        }
+
+        // Ignore arrows while typing in invite input
+        if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+          return;
+        }
+
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToPillar(activeIndex + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToPillar(activeIndex - 1);
+        } else if (e.key === 't' || e.key === 'T') {
+          e.preventDefault();
+          toggleGlobalTheme(themeToggleBtn);
+        }
+      });
+
+      // Mouse wheel accumulation (trigger past 60, reset after 300ms silence)
+      let wheelAcc = 0;
+      let wheelResetTimer = null;
+      window.addEventListener('wheel', (e) => {
+        if (activeModalEl || isTransitioning) return;
+        wheelAcc += e.deltaY;
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => { wheelAcc = 0; }, 300);
+
+        if (Math.abs(wheelAcc) > 60) {
+          const dir = wheelAcc > 0 ? 1 : -1;
+          wheelAcc = 0;
+          goToPillar(activeIndex + dir);
+        }
+      }, { passive: true });
+
+      // Touch swipe (> 50px on either axis; left/up = next; ignore buttons, inputs, modals)
+      let touchStart = null;
+      window.addEventListener('touchstart', (e) => {
+        if (activeModalEl || e.touches.length !== 1) return;
+        if (e.target.closest('button, input, a, .modal-backdrop, [role="checkbox"]')) return;
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        if (!touchStart || activeModalEl || isTransitioning) {
+          touchStart = null;
+          return;
+        }
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStart.x;
+        const dy = t.clientY - touchStart.y;
+        touchStart = null;
+
+        if (Math.max(Math.abs(dx), Math.abs(dy)) > 50) {
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            goToPillar(activeIndex + (dx < 0 ? 1 : -1));
+          } else {
+            goToPillar(activeIndex + (dy < 0 ? 1 : -1));
+          }
+        }
+      }, { passive: true });
+
+      /* ==================== INITIALIZATION ==================== */
+      window.addEventListener('resize', updateLayout);
+      initHexWire();
+      updateLayout();
+
+      const boot = () => {
+        const chars = applyPillarContent(0, true);
+        updateLayout();
+        artEl.classList.add('ready');
+        playBurstIn(chars, true);
+        requestAnimationFrame(tick);
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
