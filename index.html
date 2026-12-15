@@ -1583,22 +1583,17 @@
     }
 
     .theme-toggle-pill {
+      width: 53px;
       height: 53px;
-      padding: 0 16px;
+      padding: 0;
       border-radius: 99px;
       background: var(--pill-bg);
       border: 1.5px solid var(--pill-border);
       border-bottom: 4px solid var(--pill-border);
       color: var(--ink);
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
       transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -1619,10 +1614,17 @@
     }
 
     .theme-toggle-pill svg {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       color: var(--cobalt-bright);
       flex-shrink: 0;
+    }
+
+    .theme-icon-sun,
+    .theme-icon-moon {
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
     }
 
     .theme-icon-sun { display: none; }
@@ -2143,8 +2145,9 @@
       padding: 0;
     }
 
-    html.m .theme-toggle-label {
-      display: none;
+    html.m .theme-toggle-pill svg {
+      width: 16px;
+      height: 16px;
     }
 
     html.m .ui-app-pill {
@@ -2823,7 +2826,6 @@
             <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" />
           </svg>
         </span>
-        <span class="theme-toggle-label" id="theme-toggle-label">DARK</span>
       </button>
 
       <div class="ui-app-pill-wrap">
@@ -3130,7 +3132,7 @@
           c2Light: '#F5F7FA',
           bgLight: 'radial-gradient(120% 120% at 8% 0%, rgba(11,13,17,.06) 0%, rgba(245,247,250,0) 76%), radial-gradient(120% 120% at 8% 0%, #FFFFFF 0%, #F5F7FA 78%)',
           seal: ['50', 'PASSES'],
-          desc: 'Invite-only and free forever. Share 50 single-use Club Passes, make mutual Friend Introductions, and install as PWA or APK.',
+          desc: 'Invite-only. Share 50 single-use Club Passes, make mutual Friend Introductions, and install as PWA or APK.',
           showNodes: false,
           activeTab: 'profile',
           navActive: 'features'
@@ -3223,7 +3225,6 @@
       const appPillEl = document.getElementById('app-pill');
       const soundTooltipEl = document.getElementById('sound-tooltip');
       const themeToggleBtn = document.getElementById('theme-toggle');
-      const themeToggleLabel = document.getElementById('theme-toggle-label');
       const inviteForm = document.getElementById('invite-form');
       const inviteInput = document.getElementById('invite-input');
       const inviteErrorHint = document.getElementById('invite-error-hint');
@@ -4233,9 +4234,6 @@
         if (themeToggleBtn) {
           themeToggleBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
           themeToggleBtn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
-        }
-        if (themeToggleLabel) {
-          themeToggleLabel.textContent = isLight ? 'LIGHT' : 'DARK';
         }
       }
 
